@@ -6,10 +6,10 @@ export type GalleryImage = {
 }
 
 export const galleryImages: GalleryImage[] = [
-  { src: 'butter-chicken.jpg', alt: { de: 'Butter Chicken', en: 'Butter Chicken' } },
-  { src: 'interior-1.jpg', alt: { de: 'Restaurantinnenraum', en: 'Restaurant interior' } },
-  { src: 'tandoor.jpg', alt: { de: 'Tandoor-Ofen', en: 'Tandoor oven' } },
-  { src: 'thali.jpg', alt: { de: 'Thali-Gericht', en: 'Thali plate' } },
-  { src: 'dessert.jpg', alt: { de: 'Gulab Jamun Dessert', en: 'Gulab Jamun dessert' } },
-  { src: 'interior-2.jpg', alt: { de: 'Tischdekoration', en: 'Table setting' } },
+  { src: '/reference/butter-chicken.webp', alt: { de: 'Butter Chicken', en: 'Butter Chicken' } },
+  { src: '/reference/interior.webp', alt: { de: 'Restaurantinnenraum', en: 'Restaurant Interior' } },
+  { src: '/reference/tandoor.webp', alt: { de: 'Tandoor-Ofen', en: 'Tandoor Oven' } },
+  { src: '/reference/thali.webp', alt: { de: 'Thali-Gericht', en: 'Thali Plate' } },
+  { src: '/reference/dessert.webp', alt: { de: 'Gulab Jamun Dessert', en: 'Gulab Jamun Dessert' } },
+  { src: '/reference/table.webp', alt: { de: 'Tischdekoration', en: 'Table Setting' } },
 ]

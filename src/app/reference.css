@@ -1,0 +1,281 @@
+/* Composition and ornamentation from the supplied Jilebi design. */
+.cosmic-home, body:has(.cosmic-home) .site-nav {
+  --cosmic-navy: #061329; --cosmic-ink: #061022; --cosmic-white: #f8f5ee;
+  --cosmic-gold: #dbad4e; --cosmic-gold-light: #edc973;
+  --color-muted: #b8bdcd; --color-sand: #394052;
+}
+body:has(.cosmic-home) { background: #061329; }
+.cosmic-home { position: relative; isolation: isolate; overflow: clip; background: var(--cosmic-navy); }
+.cosmic-sky { position: absolute; inset: 0; z-index: -1; background: url('/ornaments/night-sky.svg') repeat, radial-gradient(ellipse at 14% 30%, #142b542b, transparent 65%); background-size: 1200px 1000px, auto; }
+.cosmic-sky::before, .cosmic-sky::after { display: none; }
+.cosmic-home .page-width { max-width: 1300px; }
+.cosmic-home .section-padding { position: relative; padding: clamp(3rem, 4vw, 4.5rem) max(5vw, calc((100vw - 1300px)/2)); border-top: 1px solid #c99d4640; }
+.cosmic-home .section-padding::before, .cosmic-home .section-padding::after { content: ''; position: absolute; z-index: -1; pointer-events: none; background: url('/ornaments/mandala.svg') center/contain no-repeat; width: 240px; height: 240px; opacity: .5; }
+.cosmic-home .section-padding::before { top: -50px; left: -175px; }
+.cosmic-home .section-padding::after { bottom: -65px; right: -165px; }
+.cosmic-home .section-eyebrow { font-size: .75rem; letter-spacing: .16em; font-weight: 600; margin-bottom: 1rem; }
+.cosmic-home .display-title { font-size: clamp(2.5rem, 4.9vw, 4.25rem); line-height: 1.06; letter-spacing: -.04em; }
+.cosmic-home .body-copy { font-size: 1rem; line-height: 1.65; }
+.cosmic-home .btn-primary, body:has(.cosmic-home) .site-nav .btn-primary { border: 1px solid #b58a38; border-radius: 6px; background: linear-gradient(110deg, #bd8e36, #ebc775 50%, #c99d46); color: var(--cosmic-ink); font-weight: 700; min-height: 56px; font-size: .75rem; letter-spacing: .07em; box-shadow: inset 0 1px 0 #f4dca752, 0 3px 10px #01091622; }
+.cosmic-home .btn-primary:hover:not(:disabled), body:has(.cosmic-home) .site-nav .btn-primary:hover { background: var(--cosmic-gold-light); }
+.cosmic-home .btn-primary:disabled { background: #e0d9cb; border-color: #d4cabb; color: #797568; box-shadow: none; }
+.cosmic-home .btn-outline { border: 1px solid #ba9149; border-radius: 5px; min-height: 56px; color: var(--cosmic-white); }
+.cosmic-home .btn-outline:hover { color: var(--cosmic-ink); background: var(--cosmic-gold); }
+.cosmic-home .text-link { color: var(--cosmic-gold); font-weight: 600; letter-spacing: .1em; font-size: .8rem; min-height: 44px; }
+body:has(.cosmic-home) .site-nav { background: #061329f7; border-bottom-color: #c99d4633; }
+body:has(.cosmic-home) .nav-inner { height: 94px; max-width: 1440px; padding-inline: 6.8%; }
+body:has(.cosmic-home) .nav-wordmark { font-size: 3.5rem; letter-spacing: -.075em; }
+body:has(.cosmic-home) .site-nav .hidden.lg\:flex a { text-transform: none; letter-spacing: 0; font-size: .875rem; }
+body:has(.cosmic-home) .site-nav .btn-primary { min-height: 52px; padding-inline: 1.75rem; }
+.cosmic-home .hero-section { max-width: 1440px; padding: 0 6.8%; position: relative; }
+.cosmic-home .hero-composition { grid-template-columns: .95fr 1.05fr; gap: 4%; padding-block: 3.5rem 4.5rem; min-height: 680px; }
+.cosmic-home .hero-copy { padding: 0; }
+.cosmic-home .hero-topline { font-size: .75rem; letter-spacing: .15em; font-weight: 600; margin-bottom: 1.5rem; }
+.cosmic-home .hero-wordmark { font-size: clamp(7rem, 13.5vw, 12rem); line-height: .88; letter-spacing: -.065em; }
+.cosmic-home .hero-headline { font-size: clamp(2.3rem, 4.9vw, 4.25rem); margin-top: .9rem; line-height: 1; }
+.cosmic-home .hero-description { max-width: 35ch; font-size: 1rem; line-height: 1.6; margin-block: 1.3rem 1.8rem; }
+.cosmic-home .hero-actions { gap: 1.1rem; }
+.cosmic-home .hero-actions .btn-primary { min-width: 230px; }
+.cosmic-home .hero-actions .btn-outline { min-width: 190px; }
+.hero-values { display: flex; align-items: center; gap: 1.7rem; margin-top: 2rem; }
+.hero-values li { display: flex; align-items: center; gap: .6rem; font-size: .56rem; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+.hero-values svg { width: 23px; height: 23px; color: var(--cosmic-gold); flex-shrink: 0; }
+.hero-values li:nth-child(2) svg { fill: var(--cosmic-gold); stroke-width: 0; }
+.cosmic-home .hero-visual { max-width: none; position: relative; }
+.cosmic-home .hero-visual::before { content: ''; position: absolute; width: 390px; height: 390px; left: -155px; top: 42px; background: url('/ornaments/compass.svg') center/contain no-repeat; opacity: .65; z-index: -1; }
+.cosmic-home .hero-photo-frame { padding: 0; border: 1px solid #c9a15a; border-radius: 34px 40px 22px 34px; overflow: hidden; background: var(--cosmic-ink); box-shadow: 0 18px 35px #02091633; }
+.cosmic-home .hero-dish { aspect-ratio: 1.05; border-radius: 0; background: var(--cosmic-ink); }
+.cosmic-home .hero-dish img { object-position: center; }
+.cosmic-home .hero-photo-caption { position: absolute; right: -1rem; bottom: -1.8rem; max-width: 18ch; color: #d6d4ce; font-size: 1.25rem; transform: rotate(-12deg); text-shadow: 1px 2px 4px #061022; }
+.cosmic-home .story-section { margin-top: 0; }
+.cosmic-home .story-layout { grid-template-columns: 1.25fr .85fr; gap: 5%; }
+.cosmic-home .story-image { height: clamp(400px, 42vw, 600px); border: 1px solid #ad8d55; border-radius: 20px; overflow: visible; }
+.cosmic-home .story-image::after { content: ''; position: absolute; inset: 24px -24px -24px 24px; border: 1px solid #b68e4766; border-radius: 20px 42px 42px 20px; z-index: -1; }
+.cosmic-home .story-image img { border-radius: 19px; }
+.cosmic-home .photo-caption { bottom: 1.5rem; left: 1.5rem; background: #061329c9; color: #ece5d7; border: 1px solid #b58a38a1; font-size: 1.1rem; max-width: 19ch; padding: 1rem 1.5rem; }
+.cosmic-home .story-title { max-width: 18ch; font-size: clamp(2.4rem, 4.3vw, 3.9rem); }
+.cosmic-home .story-intro { font: 1.2rem/1.6 Georgia, serif; margin-block: 1rem .8rem; }
+.cosmic-home .story-copy .text-link { margin-top: 1rem; }
+.cosmic-home .story-signature { border: 0; margin-top: 1.2rem; padding-top: 0; align-items: flex-start; gap: 1rem; }
+.cosmic-home .story-signature > span { font-size: 4rem; line-height: 1; }
+.cosmic-home .story-signature p { font: italic 1.2rem/1.6 Georgia, serif; text-transform: none; letter-spacing: 0; max-width: 19ch; padding-top: .6rem; }
+.cosmic-home .story-signature p::after { content: ''; display: inline-block; height: 1px; width: 36px; background: var(--cosmic-gold); margin: 0 0 .2rem 1rem; }
+.cosmic-home .section-heading-row { margin-bottom: 2rem; }
+.cosmic-home .section-heading-row > .body-copy { max-width: 32ch; font-size: .95rem; }
+.cosmic-home .menu-layout { grid-template-columns: .9fr 1.1fr; gap: 2.5%; }
+.cosmic-home .menu-photo { height: clamp(370px, 33vw, 480px); margin-top: 2.75rem; border: 1px solid #c4a15c91; border-radius: 16px; }
+.cosmic-home .menu-photo figcaption { background: #061022ed; padding: 1.1rem 1.5rem; gap: .35rem; }
+.cosmic-home .menu-photo figcaption > :first-child { font-size: .65rem; font-weight: 600; }
+.cosmic-home .menu-photo figcaption strong { font: 400 1.2rem/1.3 var(--font-sans), sans-serif; }
+.cosmic-home .menu-photo figcaption > .menu-photo-description { font: .85rem/1.5 var(--font-sans), sans-serif; color: var(--color-muted); }
+.cosmic-home .menu-tabs { display: flex; flex-wrap: nowrap; gap: 1rem; }
+.cosmic-home .menu-tabs button { font-size: .75rem; letter-spacing: .08em; padding: 0 0 1rem; min-height: 44px; }
+.cosmic-home .menu-tabs button[aria-selected='true'] { color: var(--cosmic-gold); }
+.cosmic-home .menu-item { padding: 1.8rem .5rem; gap: 1rem; }
+.cosmic-home .menu-item h3 { font: 400 1.2rem/1.4 var(--font-sans), sans-serif; }
+.cosmic-home .menu-item p { font-size: .875rem; margin-top: .5rem; }
+.cosmic-home .menu-number { font-weight: 600; }
+.cosmic-home .menu-price { color: var(--cosmic-gold); font: 500 1.2rem/1.5 var(--font-sans), sans-serif; }
+.cosmic-home .menu-item .text-leaf, .cosmic-home .menu-legend .text-leaf { color: var(--cosmic-gold); }
+.cosmic-home .menu-legend { display: inline-flex; gap: 1.8rem; margin-top: 1.5rem; font-size: .65rem; }
+.cosmic-home .menu-footnote { float: right; width: 45%; font-size: .75rem; margin-top: 1.5rem; }
+.cosmic-home .reservation-layout { grid-template-columns: .75fr 1.25fr; grid-template-areas: 'intro booking' 'help booking'; gap: 1.8rem 5%; }
+.cosmic-home .reservation-intro { display: block; }
+.cosmic-home .reservation-intro .display-title { font-size: clamp(2.3rem, 4.2vw, 3.7rem); }
+.reservation-title-end { font-size: .85em; }
+.cosmic-home .reservation-intro > .body-copy { display: block; margin-top: 1.3rem; max-width: 29ch; }
+.reservation-benefits { display: grid; gap: 1.6rem; margin-top: 2.5rem; }
+.reservation-benefits li { display: flex; align-items: center; gap: 1.5rem; color: var(--color-muted); font-size: .95rem; }
+.reservation-benefits svg { width: 34px; height: 34px; color: var(--cosmic-gold); flex-shrink: 0; }
+.cosmic-home .reservation-help { display: flex; align-items: center; gap: 1.2rem; padding-top: 1.7rem; margin-top: 0; border-top: 1px solid #bb934d80; max-width: 310px; }
+.reservation-help > svg { width: 38px; height: 38px; color: var(--cosmic-gold); flex-shrink: 0; }
+.cosmic-home .reservation-help a { margin-top: .3rem; }
+.cosmic-home .reservation-booking { --color-ivory: #faf8f1; --color-charcoal: #12213d; --color-muted: #626a7c; --color-sand: #dedbd1; --color-gold-ink: #997021; --color-chili: #a84128; background: #faf8f1; color: var(--color-charcoal); border-color: #c8ae78; border-radius: 18px; position: relative; overflow: hidden; box-shadow: 0 20px 60px #01091940; }
+.cosmic-home .reservation-booking .btn-outline { color: var(--color-charcoal); }
+.cosmic-home .booking-heading { padding: 1.8rem 2rem 1.1rem; position: relative; }
+.cosmic-home .booking-heading::before { content: ''; position: absolute; right: 15%; top: -90px; width: 220px; height: 220px; background: url('/ornaments/mandala.svg') center/contain; opacity: .1; pointer-events: none; }
+.cosmic-home .booking-kicker { font-size: .65rem; margin-bottom: .5rem; }
+.cosmic-home .booking-heading h3 { font-size: clamp(1.6rem, 2.6vw, 2.25rem); }
+.cosmic-home .booking-monogram { font-size: 3.4rem; }
+.cosmic-home .booking-progress { grid-template-columns: 1fr 1fr 1fr; gap: .5rem; padding: .85rem 1.6rem; margin: 0 1rem; border: 1px solid var(--color-sand); border-radius: 9px 9px 0 0; }
+.cosmic-home .booking-progress li { font-size: .7rem; gap: .5rem; }
+.cosmic-home .booking-step-number { width: 1.8rem; height: 1.8rem; background: #ebe9e3; border: 0; }
+.cosmic-home .booking-progress [aria-current='step'] .booking-step-number { background: var(--cosmic-navy); }
+.cosmic-home .booking-table-grid { grid-template-columns: 1fr 1fr; }
+.cosmic-home .booking-calendar-panel { background: transparent; border-right: 1px solid var(--color-sand); padding: 1.5rem 1.3rem; }
+.cosmic-home .booking-options { padding: 1.5rem 1.3rem; gap: 1.3rem; }
+.cosmic-home .field-label { font-size: .8rem; text-transform: none; letter-spacing: 0; }
+.cosmic-home .booking-policy { font-size: .7rem; line-height: 1.5; margin-bottom: .75rem; }
+.cosmic-home .booking-policy a { display: inline-flex; align-items: center; min-height: 32px; color: var(--color-gold-ink); text-decoration: underline; text-underline-offset: 3px; }
+.cosmic-home .reservation-calendar .rdp-month_caption { font: 500 .85rem/1.3 var(--font-sans), sans-serif; height: 2.8rem; padding: .7rem 6rem .7rem .5rem; border: 1px solid var(--color-sand); border-radius: 6px; }
+.cosmic-home .reservation-calendar .rdp-button_previous, .cosmic-home .reservation-calendar .rdp-button_next { background: transparent; border: 0; width: 44px; height: 44px; }
+.cosmic-home .reservation-calendar .rdp-weekday { font-size: .6rem; }
+.cosmic-home .reservation-calendar .rdp-day_button { font-size: .7rem; }
+.cosmic-home .booking-sitting-guidance { font-size: .7rem; line-height: 1.5; margin-bottom: .7rem; }
+.cosmic-home .booking-date-caption { font-size: .75rem; }
+.cosmic-home .booking-time-slots { grid-template-columns: 1fr; gap: .65rem; }
+.cosmic-home .booking-time-slot { min-height: 44px; padding: .7rem .8rem; font-size: .85rem; }
+.cosmic-home .booking-guest-select { min-height: 48px; }
+.cosmic-home .booking-action-bar { padding: 1rem 1.4rem; }
+.cosmic-home .booking-summary { max-width: 48%; }
+.cosmic-home .booking-summary > span { font-size: .85rem; }
+.cosmic-home .booking-summary > small { font-size: .7rem; }
+.cosmic-home .booking-next { min-width: 11rem; min-height: 48px; }
+.cosmic-home .booking-availability-error { font-size: .8rem; line-height: 1.5; }
+.cosmic-home .booking-availability-error p { color: var(--color-chili); }
+.cosmic-home .booking-retry { color: var(--color-charcoal); margin-top: .75rem; width: 100%; font-size: .65rem; padding-inline: .6rem; min-height: 44px; }
+.cosmic-home .gallery-heading-row { align-items: center; }
+.cosmic-home .gallery-title { color: var(--cosmic-white); max-width: none; }
+.cosmic-home .gallery-title em { font-style: normal; }
+.cosmic-home .gallery-grid { grid-template-columns: 1.4fr 1fr 1fr .85fr; grid-template-rows: 1fr 1fr; gap: .8rem; }
+.cosmic-home .gallery-grid li { min-width: 0; }
+.cosmic-home .gallery-grid li:first-child { grid-column: 1; grid-row: 1 / 3; }
+.cosmic-home .gallery-grid li:nth-child(4) { grid-column: 2; grid-row: 2; }
+.cosmic-home .gallery-grid li:nth-child(5) { grid-column: 3; grid-row: 2; }
+.cosmic-home .gallery-grid li:last-child { grid-column: 4; grid-row: 1 / 3; }
+.cosmic-home .gallery-tile-image { min-height: 175px; border: 1px solid #be9b59a3; border-radius: 11px; }
+.cosmic-home .gallery-grid li:first-child .gallery-tile-image, .cosmic-home .gallery-grid li:last-child .gallery-tile-image { min-height: 390px; }
+.cosmic-home .gallery-caption { font-size: .75rem; padding-top: .4rem; }
+.cosmic-home .gallery-caption > :last-child { display: none; }
+.gallery-action { display: flex; justify-content: center; margin-top: 2rem; }
+.cosmic-home .gallery-action .btn-outline { border-radius: 100px; color: var(--cosmic-gold); padding-inline: 2.8rem; }
+.cosmic-home .gallery-action .btn-outline:hover { color: var(--cosmic-ink); }
+.cosmic-home .site-footer { padding-top: 2.5rem; padding-bottom: 1.5rem; }
+.cosmic-home .footer-grid { grid-template-columns: 1.15fr 1fr .9fr .9fr .9fr; gap: 2.2rem; padding: 1.5rem 0 3rem; position: relative; }
+.cosmic-home .footer-grid > div:nth-child(n+2):nth-child(-n+4) { border-left: 1px solid #b58a38a1; padding-left: 2rem; }
+.cosmic-home .footer-grid .footer-brand { display: inline-flex; min-height: 0; font: 400 4.8rem/.9 Georgia, serif; letter-spacing: -.075em; color: var(--cosmic-white); }
+.footer-brand > span { color: var(--cosmic-gold); }
+.cosmic-home .footer-subtitle { font-size: .75rem; margin-top: 1rem; color: var(--color-muted); }
+.cosmic-home .footer-grid h3 { font-size: .65rem; margin-block: .3rem 1rem; }
+.cosmic-home .footer-grid dl div { font-size: .75rem; white-space: nowrap; }
+.cosmic-home .footer-grid address, .cosmic-home .footer-grid a:not(.footer-brand) { font-size: .75rem; }
+.cosmic-home .footer-grid a:not(.footer-brand) { min-height: 36px; }
+.cosmic-home .footer-closed { color: var(--color-muted); font-size: .75rem; margin-top: .75rem; }
+.cosmic-home .footer-directions { color: var(--cosmic-gold); margin-top: .3rem; }
+.footer-illustration { background: url('/ornaments/restaurant.svg') center bottom/contain no-repeat; margin: -2rem -2.5rem -1rem -1rem; min-height: 180px; }
+.cosmic-home .footer-bottom { border-color: #c99d4652; padding-top: 1rem; font-size: .65rem; color: var(--color-muted); }
+.cosmic-home .footer-bottom > div { gap: 1.8rem; }
+.cosmic-home .footer-credit { margin-left: auto; }
+.cosmic-home .footer-demo { max-width: none; text-align: left; font-size: .65rem; color: var(--color-muted); margin-top: .5rem; }
+@media (min-width: 900px) and (max-width: 1199px) {
+  .cosmic-home .hero-composition { min-height: 560px; }
+  .cosmic-home .hero-actions .btn-primary, .cosmic-home .hero-actions .btn-outline { min-width: 0; padding-inline: 1.2rem; gap: 1rem; }
+  .hero-values { gap: .8rem; }
+  .hero-values li { font-size: .48rem; }
+  .cosmic-home .story-image { height: 470px; }
+  .cosmic-home .reservation-layout { grid-template-columns: .65fr 1.35fr; gap: 1.5rem 3%; }
+  .cosmic-home .booking-progress { padding-inline: .7rem; }
+  .cosmic-home .booking-calendar-panel, .cosmic-home .booking-options { padding-inline: 1rem; }
+  .cosmic-home .footer-grid { gap: 1.2rem; grid-template-columns: 1.15fr 1fr 1fr 1fr; }
+  .cosmic-home .footer-grid > div:nth-child(n+2):nth-child(-n+4) { padding-left: 1.2rem; }
+  .footer-illustration { display: none; }
+}
+@media (max-width: 899px) {
+  body:has(.cosmic-home) .nav-inner { height: 76px; padding-inline: 5%; }
+  body:has(.cosmic-home) .nav-wordmark { font-size: 2.5rem; }
+  .cosmic-home .hero-section { padding-inline: 5%; }
+  .cosmic-home .hero-composition { grid-template-columns: 1fr; padding-block: 2.5rem 3.5rem; gap: 2.5rem; min-height: 0; }
+  .cosmic-home .hero-wordmark { font-size: clamp(7rem, 24vw, 12rem); }
+  .cosmic-home .hero-headline { font-size: clamp(2.6rem, 7vw, 4rem); }
+  .cosmic-home .hero-visual { max-width: 680px; }
+  .cosmic-home .hero-dish { aspect-ratio: 1.4; }
+  .cosmic-home .hero-visual::before { width: 280px; height: 280px; left: -90px; top: -50px; }
+  .cosmic-home .hero-photo-caption { right: 1rem; }
+  .cosmic-home .story-layout { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .cosmic-home .story-image { height: 470px; }
+  .cosmic-home .story-copy { order: 0; }
+  .cosmic-home .story-title { font-size: 2.5rem; }
+  .cosmic-home .menu-layout { grid-template-columns: .9fr 1.1fr; gap: 1.5rem; }
+  .cosmic-home .menu-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; border-bottom: 0; }
+  .cosmic-home .menu-tabs button { padding: .5rem 0; }
+  .cosmic-home .menu-photo { margin-top: 0; height: 440px; }
+  .cosmic-home .menu-item { padding: 1rem 0; gap: .6rem; }
+  .cosmic-home .menu-item h3 { font-size: 1rem; }
+  .cosmic-home .menu-item p { font-size: .8rem; }
+  .cosmic-home .menu-price { font-size: 1rem; }
+  .cosmic-home .menu-footnote { float: none; width: auto; }
+  .cosmic-home .reservation-layout { grid-template-columns: 1fr; grid-template-areas: 'intro' 'booking' 'help'; }
+  .cosmic-home .reservation-intro { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: none; gap: .8rem 2rem; }
+  .cosmic-home .reservation-intro .section-eyebrow { grid-column: 1 / -1; margin: 0; grid-area: auto; }
+  .cosmic-home .reservation-intro .display-title { grid-area: 2 / 1 / 4 / 2; }
+  .cosmic-home .reservation-intro > .body-copy { margin: 0; grid-area: auto; }
+  .reservation-benefits { margin: 0; gap: 1rem; }
+  .reservation-benefits li { font-size: .85rem; gap: 1rem; }
+  .reservation-benefits svg { width: 24px; height: 24px; }
+  .cosmic-home .reservation-booking { width: 100%; max-width: 700px; margin-inline: auto; }
+  .cosmic-home .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 1rem; }
+  .cosmic-home .gallery-grid li:first-child { grid-column: 1; grid-row: auto; }
+  .cosmic-home .gallery-grid li:nth-child(4), .cosmic-home .gallery-grid li:nth-child(5), .cosmic-home .gallery-grid li:last-child { grid-column: auto; grid-row: auto; }
+  .cosmic-home .gallery-tile-image, .cosmic-home .gallery-grid li:first-child .gallery-tile-image, .cosmic-home .gallery-grid li:last-child .gallery-tile-image { min-height: 220px; }
+  .cosmic-home .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .cosmic-home .footer-grid > :first-child, .cosmic-home .footer-grid > :last-child { grid-column: auto; }
+  .cosmic-home .footer-grid > div:nth-child(n+2):nth-child(-n+4) { border: 0; padding: 0; }
+  .footer-illustration { display: none; }
+  .cosmic-home .footer-bottom { flex-wrap: wrap; align-items: center; }
+  .cosmic-home .footer-credit { margin-left: 0; }
+}
+@media (max-width: 599px) {
+  .cosmic-home .section-padding { padding-block: 2.5rem; }
+  .cosmic-home .section-padding::before { opacity: .3; }
+  .cosmic-home .display-title { font-size: 2.6rem; }
+  body:has(.cosmic-home) .site-nav .btn-primary { padding-inline: .8rem; min-height: 44px; font-size: .65rem; }
+  .cosmic-home .hero-topline { font-size: .65rem; margin-bottom: 1.3rem; }
+  .cosmic-home .hero-composition { padding-top: 2rem; }
+  .cosmic-home .hero-wordmark { font-size: 7.5rem; }
+  .cosmic-home .hero-headline { font-size: 2.6rem; }
+  .cosmic-home .hero-description { font-size: .95rem; max-width: 36ch; }
+  .cosmic-home .hero-actions { gap: .75rem; }
+  .cosmic-home .hero-actions .btn-primary, .cosmic-home .hero-actions .btn-outline { min-width: 0; padding-inline: 1rem; gap: 1rem; font-size: .65rem; min-height: 50px; }
+  .hero-values { gap: .8rem; justify-content: space-between; margin-top: 1.5rem; }
+  .hero-values li { font-size: .45rem; gap: .3rem; white-space: normal; max-width: 12ch; }
+  .hero-values svg { width: 20px; height: 20px; }
+  .cosmic-home .hero-photo-frame { border-radius: 24px; }
+  .cosmic-home .hero-dish { aspect-ratio: 1.15; }
+  .cosmic-home .hero-photo-caption { font-size: 1.05rem; bottom: -1.6rem; }
+  .cosmic-home .story-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+  .cosmic-home .story-image { height: 340px; }
+  .cosmic-home .story-image::after { inset: 14px -10px -14px 14px; }
+  .cosmic-home .story-copy { order: 0; }
+  .cosmic-home .section-heading-row { display: block; margin-bottom: 1.5rem; }
+  .cosmic-home .section-heading-row > .body-copy { margin-top: 1rem; max-width: 36ch; }
+  .cosmic-home .menu-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+  .cosmic-home .menu-photo { height: 320px; }
+  .cosmic-home .menu-photo figcaption > :first-child { display: block; }
+  .cosmic-home .menu-photo figcaption { padding: 1rem; }
+  .cosmic-home .menu-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .75rem; border-bottom: 0; }
+  .cosmic-home .menu-tabs button { font-size: .7rem; letter-spacing: .03em; width: 100%; min-height: 44px; }
+  .cosmic-home .menu-item { padding-block: 1.5rem; }
+  .cosmic-home .menu-item h3 { font-size: 1.05rem; }
+  .cosmic-home .reservation-intro { display: block; }
+  .cosmic-home .reservation-intro .section-eyebrow { margin-bottom: 1rem; }
+  .cosmic-home .reservation-intro > .body-copy { margin-top: 1rem; }
+  .reservation-benefits { margin-top: 1.5rem; }
+  .cosmic-home .booking-heading { padding: 1.5rem 1rem 1rem; }
+  .cosmic-home .booking-kicker, .cosmic-home .booking-monogram { display: block; }
+  .cosmic-home .booking-heading h3 { font-size: 1.6rem; }
+  .cosmic-home .booking-monogram { font-size: 2.7rem; }
+  .cosmic-home .booking-progress { margin-inline: .6rem; padding-inline: .5rem; gap: .35rem; }
+  .cosmic-home .booking-progress li { font-size: .58rem; gap: .3rem; }
+  .cosmic-home .booking-step-number { width: 1.4rem; height: 1.4rem; font-size: .55rem; }
+  .cosmic-home .booking-table-grid { grid-template-columns: 1fr; }
+  .cosmic-home .booking-calendar-panel { border-right: 0; border-bottom: 1px solid var(--color-sand); padding: 1.5rem 1rem; }
+  .cosmic-home .booking-options { padding: 1.5rem 1rem; }
+  .cosmic-home .booking-policy, .cosmic-home .booking-sitting-guidance { font-size: .8rem; }
+  .cosmic-home .reservation-calendar .rdp-day_button { font-size: .8rem; }
+  .cosmic-home .booking-action-bar { padding: 1rem; flex-direction: column; align-items: stretch; }
+  .cosmic-home .booking-summary { max-width: 100%; }
+  .cosmic-home .booking-next { width: 100%; }
+  .cosmic-home .gallery-grid { gap: 1rem .6rem; }
+  .cosmic-home .gallery-grid li:first-child { grid-column: 1 / -1; }
+  .cosmic-home .gallery-grid li:last-child { grid-column: 1 / -1; }
+  .cosmic-home .gallery-tile-image { min-height: 160px; }
+  .cosmic-home .gallery-grid li:first-child .gallery-tile-image { min-height: 300px; }
+  .cosmic-home .gallery-grid li:last-child .gallery-tile-image { min-height: 200px; }
+  .cosmic-home .gallery-caption { font-size: .65rem; }
+  .cosmic-home .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1rem; padding-top: 0; }
+  .cosmic-home .footer-grid > :first-child { grid-column: 1 / -1; }
+  .cosmic-home .footer-grid > :nth-child(4) { grid-column: 1 / -1; }
+  .cosmic-home .footer-grid .footer-brand { font-size: 4rem; }
+  .cosmic-home .footer-grid a:not(.footer-brand) { min-height: 44px; }
+  .cosmic-home .footer-bottom { flex-direction: column; align-items: flex-start; gap: .4rem; }
+}

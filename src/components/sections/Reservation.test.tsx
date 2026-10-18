@@ -69,7 +69,51 @@ describe('Reservation', () => {
 
     render(<Reservation />)
 
-    expect(await screen.findByText('error')).toBeInTheDocument()
+    expect(await screen.findByRole('alert')).toHaveTextContent('availability_error')
+    expect(screen.queryByText('no_slots')).not.toBeInTheDocument()
+  })
+
+  it('reloads failed availability without losing the date or guest count', async () => {
+    let resolveRetry!: (response: unknown) => void
+    ;(global.fetch as jest.Mock)
+      .mockResolvedValueOnce({ ok: false, status: 503 })
+      .mockImplementationOnce(() => new Promise((resolve) => { resolveRetry = resolve }))
+
+    render(<Reservation />)
+    const retry = await screen.findByRole('button', { name: 'retry_availability' })
+    const selectedDate = screen.getByRole('button', { name: /selected/ })
+    const dateLabel = selectedDate.getAttribute('aria-label')
+    fireEvent.change(screen.getByLabelText('form.party_size_label'), { target: { value: '6' } })
+    fireEvent.click(retry)
+
+    expect(screen.getByRole('button', { name: 'retrying_availability' })).toBeDisabled()
+    expect(screen.getByText('loading_slots')).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'retrying_availability' }))
+    await waitFor(() => expect(global.fetch).toHaveBeenCalledTimes(2))
+
+    resolveRetry({
+      ok: true,
+      json: async () => ({ slots: [{ id: 'retry-slot', start_time: '18:00:00', end_time: '20:00:00', max_capacity: 20, booked: 4, available: true }] }),
+    })
+
+    const slot = await screen.findByRole('button', { name: '18:00 – 20:00' })
+    expect(slot).toBeEnabled()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'retry_availability' })).not.toBeInTheDocument()
+    expect(screen.getByLabelText('form.party_size_label')).toHaveValue('6')
+    expect(selectedDate).toHaveAttribute('aria-label', dateLabel)
+    fireEvent.click(slot)
+    expect(screen.getByRole('button', { name: 'continue' })).toBeEnabled()
+  })
+
+  it('keeps a retry action available when reloading also fails', async () => {
+    ;(global.fetch as jest.Mock).mockResolvedValue({ ok: false, status: 503 })
+    render(<Reservation />)
+
+    fireEvent.click(await screen.findByRole('button', { name: 'retry_availability' }))
+
+    expect(await screen.findByRole('button', { name: 'retry_availability' })).toBeEnabled()
+    expect(screen.getByRole('alert')).toHaveTextContent('availability_error')
     expect(screen.queryByText('no_slots')).not.toBeInTheDocument()
   })
 

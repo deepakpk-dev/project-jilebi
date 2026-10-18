@@ -18,14 +18,17 @@
     "eyebrow": "Authentic Indian · Nürtingen",
     "headline": "A little India.",
     "headline_accent": "A lot of soul.",
-    "tagline": "Gather around. Discover the warmth of Indian cooking, right here in the heart of Nürtingen.",
+    "tagline": "Warm Indian cooking, shared in the heart of Nürtingen. Fresh ingredients, rich flavours and genuine hospitality.",
     "cta_menu": "View Menu",
     "cta_reserve": "Book a Table",
-    "image_alt": "Butter chicken with cream and fresh coriander, served with naan beside a sunlit window",
-    "image_caption": "A little warmth, served generously.",
+    "image_alt": "Steaming butter chicken in a bronze karahi with fresh coriander and naan in warm candlelight",
+    "image_caption": "A little warmth,\nserved generously.",
     "welcome": "Good food. Good company.",
     "bottom_note": "Freshly prepared. Generously shared.",
-    "discover": "Come on in"
+    "discover": "Come on in",
+    "fresh": "Freshly prepared",
+    "shared": "Generously shared",
+    "warm_welcome": "A warm welcome"
   },
   "about": {
     "label": "Our Story",
@@ -34,9 +37,9 @@
     "image_alt": "Warmly lit interior of Jilebi restaurant",
     "title_accent": "with love.",
     "intro": "Some meals stay with you. We make those.",
-    "caption": "Your evening, a little warmer.",
-    "cta": "Explore our kitchen",
-    "signature": "Indian roots. A Nürtingen home."
+    "caption": "Your evening,\na little warmer.",
+    "cta": "Explore our menu",
+    "signature": "Indian roots.\nA Nürtingen home."
   },
   "menu": {
     "label": "Our Kitchen",
@@ -62,10 +65,18 @@
   },
   "reservation": {
     "label": "Reserve a Table",
-    "title": "Book a Table",
+    "title": "Book a",
+    "title_accent": "Table",
     "date_label": "Choose a date",
-    "slot_label": "Choose a time",
+    "slot_label": "Choose a sitting",
     "loading_slots": "Loading available times…",
+    "advance_notice": "Online bookings are available from tomorrow.",
+    "same_day_call": "For today, call +49 7022 904 030",
+    "sitting_guidance": "Please arrive at the start time. Your table is reserved until the end time shown.",
+    "arrival_summary": "Arrive at {start} · Table until {end}",
+    "availability_error": "We couldn't load available times. Please try again.",
+    "retry_availability": "Reload available times",
+    "retrying_availability": "Reloading times…",
     "no_slots": "No suitable tables are available on this day. Please choose another date.",
     "no_slots_for_party": "No remaining table can fit this party. Try fewer guests or another date.",
     "details_label": "Your details",
@@ -112,16 +123,22 @@
     "help": "Planning something special?",
     "card_title": "A place at our table.",
     "card_received": "We look forward to welcoming you.",
-    "choose_time_hint": "Choose a time that suits you."
+    "choose_time_hint": "Choose a time that suits you.",
+    "title_end": "and make it special.",
+    "benefit_choose": "Choose your date, time and guests",
+    "benefit_confirmation": "Confirmation by email",
+    "benefit_care": "We’ll take care of the rest",
+    "step_confirmation": "Confirmation"
   },
   "gallery": {
-    "label": "A Glimpse Inside",
+    "label": "A Taste of Jilebi",
     "title": "Pull up",
     "prev": "Previous image",
     "next": "Next image",
     "close": "Close",
     "title_accent": "a chair.",
-    "intro": "The food, the room, the little moments in between. A taste of what awaits you."
+    "intro": "The food, the room, the little moments in between. A taste of what awaits you.",
+    "view_all": "View full gallery"
   },
   "footer": {
     "hours_title": "Opening Hours",
@@ -143,7 +160,8 @@
     "subtitle": "Indian flavours. Nürtingen heart.",
     "directions": "Find your way",
     "back_top": "Back to top",
-    "location_title": "Find us in Nürtingen"
+    "location_title": "Find us in Nürtingen",
+    "contact_title": "Contact"
   },
   "email": {
     "confirm_subject": "Your reservation at Jilebi — Confirmation",

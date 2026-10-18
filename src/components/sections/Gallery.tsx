@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useTranslations, useLocale } from 'next-intl'
 import Image from 'next/image'
 import { galleryImages } from '@/data/gallery'
@@ -10,13 +11,13 @@ export default function Gallery() {
   const t = useTranslations('gallery')
   const locale = useLocale()
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
-  const buttonRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const openerRef = useRef<HTMLButtonElement | null>(null)
   const prevIndexRef = useRef<number | null>(null)
 
-  // Restore focus to the originating thumbnail when the lightbox closes
+  // Return keyboard users to the control that opened the gallery.
   useEffect(() => {
     if (prevIndexRef.current !== null && lightboxIndex === null) {
-      buttonRefs.current[prevIndexRef.current]?.focus()
+      openerRef.current?.focus()
     }
     prevIndexRef.current = lightboxIndex
   }, [lightboxIndex])
@@ -24,8 +25,8 @@ export default function Gallery() {
   return (
     <section id="gallery" className="gallery-section section-padding">
       <div className="page-width">
-        <div className="section-heading-row">
-          <div><p className="section-eyebrow">04 / {t('label')}</p><h2 className="display-title">{t('title')}<br /><em>{t('title_accent')}</em></h2></div>
+        <div className="section-heading-row gallery-heading-row">
+          <div><p className="section-eyebrow">04 / {t('label')}</p><h2 className="display-title gallery-title">{t('title')} <em>{t('title_accent')}</em></h2></div>
           <p className="body-copy">{t('intro')}</p>
         </div>
 
@@ -34,23 +35,18 @@ export default function Gallery() {
             const alt = locale === 'en' ? img.alt.en : img.alt.de
             const sizes = i === 0
               ? '(min-width: 768px) 40vw, 100vw'
-              : i === galleryImages.length - 1
-                ? '100vw'
-                : '(min-width: 768px) 31vw, 50vw'
+              : '(min-width: 900px) 24vw, 50vw'
             return (
               <li key={img.src}>
                 <button
-                  ref={(el) => {
-                    buttonRefs.current[i] = el
-                  }}
                   type="button"
-                  onClick={() => setLightboxIndex(i)}
+                  onClick={(event) => { openerRef.current = event.currentTarget; setLightboxIndex(i) }}
                   aria-label={alt}
                   className="gallery-tile group"
                 >
                   <span className="gallery-tile-image">
                     <Image
-                      src={`/gallery/${img.src}`}
+                      src={img.src}
                       alt={alt}
                       fill
                       sizes={sizes}
@@ -68,9 +64,10 @@ export default function Gallery() {
             )
           })}
         </ul>
+        <div className="gallery-action"><button type="button" className="btn-outline" onClick={(event) => { openerRef.current = event.currentTarget; setLightboxIndex(0) }}>{t('view_all')}<span aria-hidden="true">→</span></button></div>
       </div>
 
-      {lightboxIndex !== null && (
+      {lightboxIndex !== null && createPortal(
         <Lightbox
           src={galleryImages[lightboxIndex].src}
           alt={locale === 'en' ? galleryImages[lightboxIndex].alt.en : galleryImages[lightboxIndex].alt.de}
@@ -86,7 +83,8 @@ export default function Gallery() {
           prevLabel={t('prev')}
           nextLabel={t('next')}
           closeLabel={t('close')}
-        />
+        />,
+        document.body,
       )}
     </section>
   )

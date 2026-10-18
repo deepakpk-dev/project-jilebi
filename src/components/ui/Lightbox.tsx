@@ -131,7 +131,7 @@ export default function Lightbox({
       >
         <div className="relative w-full aspect-[3/2] max-h-[80vh]">
           <Image
-            src={`/gallery/${src}`}
+            src={src}
             alt={alt}
             fill
             sizes="80vw"

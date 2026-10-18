@@ -7,6 +7,7 @@ import { format, addDays, startOfToday } from 'date-fns'
 import { de, enGB } from 'date-fns/locale'
 import 'react-day-picker/style.css'
 import TimeSlotPicker, { Slot } from '@/components/ui/TimeSlotPicker'
+import BrandIcon from '@/components/ui/BrandIcon'
 
 type FormState = {
   name: string
@@ -104,7 +105,6 @@ export default function Reservation() {
 
     async function loadAvailability() {
       setLoadingSlots(true)
-      setAvailabilityFailed(false)
       try {
         const res = await fetch(`/api/availability?date=${dateKey}`, {
           signal: controller.signal,
@@ -117,11 +117,11 @@ export default function Reservation() {
           fetchedAt: Date.now(),
         })
         setSlots(availableSlots)
+        setAvailabilityFailed(false)
       } catch (err) {
         if (err instanceof DOMException && err.name === 'AbortError') return
         setSlots([])
         setAvailabilityFailed(true)
-        setError(t('error'))
       } finally {
         if (!controller.signal.aborted) setLoadingSlots(false)
       }
@@ -148,6 +148,15 @@ export default function Reservation() {
     setStep('table')
     setAvailabilityFailed(false)
     setError(null)
+  }
+
+  function retryAvailability() {
+    if (!selectedDate || loadingSlots) return
+    availabilityCacheRef.current.delete(format(selectedDate, 'yyyy-MM-dd'))
+    setSelectedSlotId(null)
+    setSlots([])
+    setLoadingSlots(true)
+    setAvailabilityRefresh((current) => current + 1)
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -246,9 +255,13 @@ export default function Reservation() {
       <div className="page-width reservation-layout">
         <div className="reservation-intro">
           <p className="section-eyebrow">03 / {t('label')}</p>
-          <h2 className="display-title">{t('title')}</h2>
+          <h2 className="display-title">{t('title')} <em>{t('title_accent')}</em><br /><span className="reservation-title-end">{t('title_end')}</span></h2>
           <p className="body-copy">{t('intro')}</p>
-          <div className="reservation-note"><span aria-hidden="true">✳</span><p>{t('note')}</p></div>
+          <ul className="reservation-benefits">
+            <li><BrandIcon name="guests" /><span>{t('benefit_choose')}</span></li>
+            <li><BrandIcon name="calendar" /><span>{t('benefit_confirmation')}</span></li>
+            <li><BrandIcon name="heart" /><span>{t('benefit_care')}</span></li>
+          </ul>
         </div>
         <div className="reservation-booking">
         <div className="booking-heading">
@@ -330,6 +343,7 @@ export default function Reservation() {
                 </span>
                 <span>{t('step_details')}</span>
               </li>
+              <li><span className="booking-step-number" aria-hidden="true">03</span><span>{t('step_confirmation')}</span></li>
             </ol>
 
             {step === 'table' ? (
@@ -337,8 +351,13 @@ export default function Reservation() {
               <div className="booking-table-grid animate-fade-in">
                 <div className="booking-calendar-panel">
                   <p className="field-label">{t('date_label')}</p>
+                  <div id="res-date-policy" className="booking-policy">
+                    <p>{t('advance_notice')}</p>
+                    <a href="tel:+497022904030">{t('same_day_call')}</a>
+                  </div>
                   <DayPicker
                     className="reservation-calendar"
+                    aria-describedby="res-date-policy"
                     mode="single"
                     defaultMonth={selectedDate}
                     selected={selectedDate}
@@ -387,6 +406,7 @@ export default function Reservation() {
                       <p className="booking-date-caption">
                         {format(selectedDate, fullDateFormat, { locale: dateLocale })}
                       </p>
+                      <p className="booking-sitting-guidance">{t('sitting_guidance')}</p>
 
                       {loadingSlots ? (
                         <div role="status" className="booking-loading">
@@ -415,6 +435,15 @@ export default function Reservation() {
                     </div>
                   )}
 
+                  {availabilityFailed && (
+                    <div className="booking-availability-error">
+                      <p role="alert">{t('availability_error')}</p>
+                      <button type="button" onClick={retryAvailability} disabled={loadingSlots} className="btn-outline booking-retry">
+                        {t(loadingSlots ? 'retrying_availability' : 'retry_availability')}
+                      </button>
+                    </div>
+                  )}
+
                   {error && (
                     <p role="alert" className="mt-5 text-sm text-chili">
                       {error}
@@ -427,7 +456,7 @@ export default function Reservation() {
                 <div className="booking-summary" aria-live="polite">
                   <p>{t('selected_table')}</p>
                   <span>{selectedDate ? format(selectedDate, locale === 'en' ? 'd MMM' : 'd. MMM', { locale: dateLocale }) : t('date_label')} · {t('success_party', { count: partySize })}</span>
-                  <small>{selectedSlot ? `${selectedSlot.start_time.substring(0, 5)} – ${selectedSlot.end_time.substring(0, 5)}` : t('choose_time_hint')}</small>
+                  <small>{selectedSlot ? t('arrival_summary', { start: selectedSlot.start_time.substring(0, 5), end: selectedSlot.end_time.substring(0, 5) }) : t('choose_time_hint')}</small>
                 </div>
                 <button
                     type="button"
@@ -568,7 +597,7 @@ export default function Reservation() {
           </form>
         )}
         </div>
-        <p className="reservation-help">{t('help')}<a href="tel:+497022904030">+49 7022 904 030 ↗</a></p>
+        <div className="reservation-help"><BrandIcon name="phone" /><div>{t('help')}<a href="tel:+497022904030">+49 7022 904 030 →</a></div></div>
       </div>
     </section>
   )

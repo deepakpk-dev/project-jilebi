@@ -24,10 +24,16 @@ export default function Nav() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMobileOpen(false)
     }
+    const onResize = () => {
+      const desktopWidth = document.querySelector('.cosmic-home') ? 900 : 1024
+      if (window.innerWidth >= desktopWidth) setMobileOpen(false)
+    }
     document.addEventListener('keydown', onKey)
+    window.addEventListener('resize', onResize)
     document.body.style.overflow = 'hidden'
     return () => {
       document.removeEventListener('keydown', onKey)
+      window.removeEventListener('resize', onResize)
       document.body.style.overflow = ''
     }
   }, [mobileOpen])

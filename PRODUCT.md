@@ -2,6 +2,10 @@
 
 This file is the source of truth for design decisions on the Jilebi restaurant website. All polish, redesign, and feature work should flow from this brief.
 
+## Active homepage experiment, 18 October 2026
+
+On `codex/jilebi-cosmic-blue-gold`, the user approved a Qissa-inspired homepage with continuous midnight navy (#0A1230), off-white (#F5F5F2) primary typography, gold (#C9A24B) accents and booking buttons, and restrained decorative stars. This direction supersedes the light-only homepage guidance below for this experiment. Keep the existing photo layouts and gallery lightbox; do not add a photo carousel. Preserve a readable light booking surface and reduced-motion support. Admin and legal pages retain the established light theme.
+
 ## Users
 
 **Who.** Diners in and around Nürtingen, Germany — primarily German-speaking locals (DE is the default locale), with a secondary English-speaking audience (tourists, expats, business visitors). The site is consumed by:

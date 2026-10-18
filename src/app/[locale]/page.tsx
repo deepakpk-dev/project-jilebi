@@ -6,6 +6,9 @@ import Reservation from '@/components/sections/Reservation'
 import Gallery from '@/components/sections/Gallery'
 import Footer from '@/components/sections/Footer'
 import { SITE_URL } from '@/lib/site'
+import '../cosmic.css'
+import '../reference.css'
+import '../fidelity.css'
 
 // schema.org/Restaurant structured data. Every value is a static literal that
 // mirrors the visible Footer (address/phone) and the seeded opening hours —
@@ -52,7 +55,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   setRequestLocale(locale)
   return (
-    <main id="main">
+    <main id="main" className="cosmic-home">
+      <div className="cosmic-sky" aria-hidden="true" />
       <Hero />
       <About />
       <Menu />
