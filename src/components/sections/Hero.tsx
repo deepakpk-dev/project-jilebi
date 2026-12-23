@@ -24,9 +24,8 @@ export default function Hero() {
         </div>
         <figure className="hero-visual">
           <div className="hero-photo-frame">
-            <div className="hero-dish"><Image src="/reference/hero-dish-clean.webp" alt={t('image_alt')} fill sizes="(min-width: 900px) 48vw, 90vw" className="object-cover" priority loading="eager" /></div>
+            <div className="hero-dish"><Image src="/images/jilebi/hero-dish-clean.webp" alt={t('image_alt')} fill sizes="(min-width: 900px) 48vw, 90vw" className="object-cover" priority loading="eager" /></div>
           </div>
-          <figcaption className="hero-photo-caption">{t('image_caption')}</figcaption>
         </figure>
       </div>
     </section>

@@ -1,5 +1,50 @@
 # Jilebi visual system
 
+## Final responsive visual pass, 20 October 2026
+
+The user removed the hero photograph caption before production deployment.
+Keep the hero photograph free of caption text in both languages.
+
+Reference scaling now has readable minimum type sizes: 12px for compact labels
+and actions, 14px for supporting captions and menu descriptions, and 16px for
+main supporting copy. Hero values wrap instead of shrinking. Desktop controls
+retain at least 44px height, and anchors account for the actual sticky header.
+Menu captions grow naturally with their copy. Small-phone booking progress
+places numbers above labels, and long German gallery captions wrap. At tablet
+widths, the footer artwork sits below contact and legal information. Gallery
+lightbox images use the available viewport height, preserving portrait photos
+at a useful size. The narrowest navigation uses a smaller wordmark to keep the
+booking action separate. These refinements preserve the approved imagery and
+navy-and-gold direction.
+
+## Natural outer-space backgrounds and asset cleanup, 20 October 2026
+
+The approved background direction is natural midnight-navy outer space, with
+subtle white/blue stars and no mandalas, spices, compass motifs or ornamental
+flourishes. All seven backgrounds are in `public/images/jilebi/space/`; the
+footer retains its building and trees with a small round full moon. The hero
+uses the new background on desktop and mobile. On mobile, the footer artwork
+fits the full width below its text so the building, trees and moon remain
+visible. The booking card's mandala and
+obsolete SVG ornament layers were removed. Superseded images in `public/`
+were deleted after checking runtime references. Generation originals and
+approval records remain outside `public/` in `output/imagegen/`. The newer
+ten-photo set, including the chef in a white cap, remains active.
+
+## Approved high-resolution images, 18 October 2026
+
+The user approved integration of the generated image set. Active photographs and
+all seven decorative backdrops are now WebP files in `public/images/jilebi/`,
+using high-resolution exports with the reference aspect ratios. The cooking
+photograph is the revised chef with a white chef cap, stirring curry in a copper
+pot. The gallery caption describes that scene in German and English. Hero,
+story, all four menu categories, gallery/lightbox, social previews and Restaurant
+structured data use the new assets. The hero's rounded gold frame is rendered
+in CSS because new photographs do not contain the old crop's baked-in corners.
+The original screenshot crops were superseded and removed during the
+20 October cleanup. Full generation prompts and
+originals are retained in `output/imagegen/2026-10-18-approval/`.
+
 ## Measured reference refinement, 18 October 2026
 
 The first supplied 724 × 2172 PNG is the approved visual target. `src/app/fidelity.css` follows `reference.css` and scales measured desktop geometry through `--r`. Active photography and decorative backdrops now come from that exact image under `public/reference/`, reproduced by `scripts/extract-reference-assets.mjs`. Original photo captions are masked so German and English captions remain HTML. The previous generated hero is retained but no longer active. All website text, prices, tabs, gallery interactions, and reservation controls remain HTML; source crops retain the supplied image resolution.
@@ -10,7 +55,7 @@ Below 900px the layout reflows, preserving readable controls and touch targets. 
 
 The attached Jilebi design now defines the homepage composition. `src/app/reference.css` follows the existing cosmic theme with deeper midnight navy, a fine gold starfield, native SVG mandala and compass linework, gold framed photography, and a compact illustrated footer. Hero copy and photograph sit side by side on desktop, with three hospitality values below the actions. Story photography stays on the left. The menu pairs a category photograph with priced rows. Reservations retain the live two-stage form, with confirmation shown as the third progress milestone. The six-image gallery uses tall bookends around four smaller photographs and opens a body-portal lightbox from thumbnails or the gallery button. Lightbox focus returns to its actual opener.
 
-Keep the generated candlelit butter chicken asset at `public/gallery/butter-chicken-evening.webp`; its built-in ImageGen prompt is recorded in `docs/design/reference-implementation.md`. Other photographs remain project assets. German remains the default language. Mobile sections stack, menu tabs retain two columns, and interactive controls keep 44px tap targets. Existing date policy, sitting guidance, loading/error recovery, and portfolio-demo disclosure remain visible. This supplied-reference direction supersedes earlier conflicting homepage layout notes below; admin and legal pages retain the light theme.
+The earlier candlelit butter chicken asset was superseded by the approved photo set and removed during the 20 October cleanup; its historical ImageGen prompt is recorded in `docs/design/reference-implementation.md`. German remains the default language. Mobile sections stack, menu tabs retain two columns, and interactive controls keep 44px tap targets. Existing date policy, sitting guidance, loading/error recovery, and portfolio-demo disclosure remain visible. This supplied-reference direction supersedes earlier conflicting homepage layout notes below; admin and legal pages retain the light theme.
 
 ## Active navy homepage experiment
 

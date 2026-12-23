@@ -23,7 +23,7 @@ function restaurantJsonLd(locale: string) {
     servesCuisine: 'Indian',
     priceRange: '€€',
     url: `${SITE_URL}/${locale}`,
-    image: `${SITE_URL}/hero.jpg`,
+    image: `${SITE_URL}/images/jilebi/hero-dish-clean.webp`,
     telephone: '+49 7022 904 030',
     email: 'info@jilebi.de',
     address: {
@@ -56,7 +56,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale)
   return (
     <main id="main" className="cosmic-home">
-      <div className="cosmic-sky" aria-hidden="true" />
       <Hero />
       <About />
       <Menu />

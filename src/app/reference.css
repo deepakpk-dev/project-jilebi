@@ -6,13 +6,8 @@
 }
 body:has(.cosmic-home) { background: #061329; }
 .cosmic-home { position: relative; isolation: isolate; overflow: clip; background: var(--cosmic-navy); }
-.cosmic-sky { position: absolute; inset: 0; z-index: -1; background: url('/ornaments/night-sky.svg') repeat, radial-gradient(ellipse at 14% 30%, #142b542b, transparent 65%); background-size: 1200px 1000px, auto; }
-.cosmic-sky::before, .cosmic-sky::after { display: none; }
 .cosmic-home .page-width { max-width: 1300px; }
 .cosmic-home .section-padding { position: relative; padding: clamp(3rem, 4vw, 4.5rem) max(5vw, calc((100vw - 1300px)/2)); border-top: 1px solid #c99d4640; }
-.cosmic-home .section-padding::before, .cosmic-home .section-padding::after { content: ''; position: absolute; z-index: -1; pointer-events: none; background: url('/ornaments/mandala.svg') center/contain no-repeat; width: 240px; height: 240px; opacity: .5; }
-.cosmic-home .section-padding::before { top: -50px; left: -175px; }
-.cosmic-home .section-padding::after { bottom: -65px; right: -165px; }
 .cosmic-home .section-eyebrow { font-size: .75rem; letter-spacing: .16em; font-weight: 600; margin-bottom: 1rem; }
 .cosmic-home .display-title { font-size: clamp(2.5rem, 4.9vw, 4.25rem); line-height: 1.06; letter-spacing: -.04em; }
 .cosmic-home .body-copy { font-size: 1rem; line-height: 1.65; }
@@ -42,11 +37,9 @@ body:has(.cosmic-home) .site-nav .btn-primary { min-height: 52px; padding-inline
 .hero-values svg { width: 23px; height: 23px; color: var(--cosmic-gold); flex-shrink: 0; }
 .hero-values li:nth-child(2) svg { fill: var(--cosmic-gold); stroke-width: 0; }
 .cosmic-home .hero-visual { max-width: none; position: relative; }
-.cosmic-home .hero-visual::before { content: ''; position: absolute; width: 390px; height: 390px; left: -155px; top: 42px; background: url('/ornaments/compass.svg') center/contain no-repeat; opacity: .65; z-index: -1; }
 .cosmic-home .hero-photo-frame { padding: 0; border: 1px solid #c9a15a; border-radius: 34px 40px 22px 34px; overflow: hidden; background: var(--cosmic-ink); box-shadow: 0 18px 35px #02091633; }
 .cosmic-home .hero-dish { aspect-ratio: 1.05; border-radius: 0; background: var(--cosmic-ink); }
 .cosmic-home .hero-dish img { object-position: center; }
-.cosmic-home .hero-photo-caption { position: absolute; right: -1rem; bottom: -1.8rem; max-width: 18ch; color: #d6d4ce; font-size: 1.25rem; transform: rotate(-12deg); text-shadow: 1px 2px 4px #061022; }
 .cosmic-home .story-section { margin-top: 0; }
 .cosmic-home .story-layout { grid-template-columns: 1.25fr .85fr; gap: 5%; }
 .cosmic-home .story-image { height: clamp(400px, 42vw, 600px); border: 1px solid #ad8d55; border-radius: 20px; overflow: visible; }
@@ -93,7 +86,6 @@ body:has(.cosmic-home) .site-nav .btn-primary { min-height: 52px; padding-inline
 .cosmic-home .reservation-booking { --color-ivory: #faf8f1; --color-charcoal: #12213d; --color-muted: #626a7c; --color-sand: #dedbd1; --color-gold-ink: #997021; --color-chili: #a84128; background: #faf8f1; color: var(--color-charcoal); border-color: #c8ae78; border-radius: 18px; position: relative; overflow: hidden; box-shadow: 0 20px 60px #01091940; }
 .cosmic-home .reservation-booking .btn-outline { color: var(--color-charcoal); }
 .cosmic-home .booking-heading { padding: 1.8rem 2rem 1.1rem; position: relative; }
-.cosmic-home .booking-heading::before { content: ''; position: absolute; right: 15%; top: -90px; width: 220px; height: 220px; background: url('/ornaments/mandala.svg') center/contain; opacity: .1; pointer-events: none; }
 .cosmic-home .booking-kicker { font-size: .65rem; margin-bottom: .5rem; }
 .cosmic-home .booking-heading h3 { font-size: clamp(1.6rem, 2.6vw, 2.25rem); }
 .cosmic-home .booking-monogram { font-size: 3.4rem; }
@@ -152,7 +144,6 @@ body:has(.cosmic-home) .site-nav .btn-primary { min-height: 52px; padding-inline
 .cosmic-home .footer-grid a:not(.footer-brand) { min-height: 36px; }
 .cosmic-home .footer-closed { color: var(--color-muted); font-size: .75rem; margin-top: .75rem; }
 .cosmic-home .footer-directions { color: var(--cosmic-gold); margin-top: .3rem; }
-.footer-illustration { background: url('/ornaments/restaurant.svg') center bottom/contain no-repeat; margin: -2rem -2.5rem -1rem -1rem; min-height: 180px; }
 .cosmic-home .footer-bottom { border-color: #c99d4652; padding-top: 1rem; font-size: .65rem; color: var(--color-muted); }
 .cosmic-home .footer-bottom > div { gap: 1.8rem; }
 .cosmic-home .footer-credit { margin-left: auto; }
@@ -168,7 +159,6 @@ body:has(.cosmic-home) .site-nav .btn-primary { min-height: 52px; padding-inline
   .cosmic-home .booking-calendar-panel, .cosmic-home .booking-options { padding-inline: 1rem; }
   .cosmic-home .footer-grid { gap: 1.2rem; grid-template-columns: 1.15fr 1fr 1fr 1fr; }
   .cosmic-home .footer-grid > div:nth-child(n+2):nth-child(-n+4) { padding-left: 1.2rem; }
-  .footer-illustration { display: none; }
 }
 @media (max-width: 899px) {
   body:has(.cosmic-home) .nav-inner { height: 76px; padding-inline: 5%; }
@@ -179,8 +169,6 @@ body:has(.cosmic-home) .site-nav .btn-primary { min-height: 52px; padding-inline
   .cosmic-home .hero-headline { font-size: clamp(2.6rem, 7vw, 4rem); }
   .cosmic-home .hero-visual { max-width: 680px; }
   .cosmic-home .hero-dish { aspect-ratio: 1.4; }
-  .cosmic-home .hero-visual::before { width: 280px; height: 280px; left: -90px; top: -50px; }
-  .cosmic-home .hero-photo-caption { right: 1rem; }
   .cosmic-home .story-layout { grid-template-columns: 1fr 1fr; gap: 2rem; }
   .cosmic-home .story-image { height: 470px; }
   .cosmic-home .story-copy { order: 0; }
@@ -210,13 +198,11 @@ body:has(.cosmic-home) .site-nav .btn-primary { min-height: 52px; padding-inline
   .cosmic-home .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
   .cosmic-home .footer-grid > :first-child, .cosmic-home .footer-grid > :last-child { grid-column: auto; }
   .cosmic-home .footer-grid > div:nth-child(n+2):nth-child(-n+4) { border: 0; padding: 0; }
-  .footer-illustration { display: none; }
   .cosmic-home .footer-bottom { flex-wrap: wrap; align-items: center; }
   .cosmic-home .footer-credit { margin-left: 0; }
 }
 @media (max-width: 599px) {
   .cosmic-home .section-padding { padding-block: 2.5rem; }
-  .cosmic-home .section-padding::before { opacity: .3; }
   .cosmic-home .display-title { font-size: 2.6rem; }
   body:has(.cosmic-home) .site-nav .btn-primary { padding-inline: .8rem; min-height: 44px; font-size: .65rem; }
   .cosmic-home .hero-topline { font-size: .65rem; margin-bottom: 1.3rem; }
@@ -231,7 +217,6 @@ body:has(.cosmic-home) .site-nav .btn-primary { min-height: 52px; padding-inline
   .hero-values svg { width: 20px; height: 20px; }
   .cosmic-home .hero-photo-frame { border-radius: 24px; }
   .cosmic-home .hero-dish { aspect-ratio: 1.15; }
-  .cosmic-home .hero-photo-caption { font-size: 1.05rem; bottom: -1.6rem; }
   .cosmic-home .story-layout { grid-template-columns: 1fr; gap: 2.5rem; }
   .cosmic-home .story-image { height: 340px; }
   .cosmic-home .story-image::after { inset: 14px -10px -14px 14px; }

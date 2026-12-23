@@ -7,7 +7,7 @@ import { menu, MenuCategory } from '@/data/menu'
 import DietaryGlyph from '@/components/ui/DietaryGlyph'
 
 const categories: MenuCategory[] = ['starters', 'mains', 'desserts', 'drinks']
-const categoryImages: Record<MenuCategory, string> = { starters: '/reference/samosas.webp', mains: '/reference/butter-chicken.webp', desserts: '/reference/dessert.webp', drinks: '/gallery/mango-lassi.jpg' }
+const categoryImages: Record<MenuCategory, string> = { starters: '/images/jilebi/samosas.webp', mains: '/images/jilebi/butter-chicken.webp', desserts: '/images/jilebi/dessert.webp', drinks: '/images/jilebi/mango-lassi.webp' }
 
 export default function Menu() {
   const t = useTranslations('menu')

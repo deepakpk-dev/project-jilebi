@@ -21,40 +21,6 @@ body:has(.cosmic-home) {
   isolation: isolate;
 }
 
-/* A fixed, non-interactive sky sits behind all content, including the lightbox. */
-.cosmic-sky {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 82% 8%, oklch(42% .07 80 / .08), transparent 52%),
-    radial-gradient(ellipse at 12% 42%, oklch(38% .09 270 / .2), transparent 60%),
-    radial-gradient(ellipse at 75% 95%, oklch(33% .075 268 / .24), transparent 55%);
-}
-.cosmic-sky::before,
-.cosmic-sky::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('/starfield.svg') repeat;
-  background-size: 1100px 900px;
-  opacity: .48;
-  animation: cosmic-twinkle 9s ease-in-out infinite alternate;
-}
-.cosmic-sky::after {
-  background-size: 1450px 1180px;
-  background-position: 260px 390px;
-  opacity: .25;
-  animation-duration: 13s;
-  animation-delay: -6s;
-}
-@keyframes cosmic-twinkle {
-  from { opacity: .2; }
-  to { opacity: .58; }
-}
-
 body:has(.cosmic-home) .site-nav {
   background: var(--cosmic-navy);
   border-bottom-color: var(--color-sand);
@@ -197,8 +163,6 @@ body:has(.cosmic-home) .site-nav .btn-primary:focus-visible {
   .cosmic-home .hero-visual { animation: jilebi-fade-in 900ms cubic-bezier(.16,1,.3,1) 120ms both; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cosmic-sky::before,
-  .cosmic-sky::after { animation: none; }
   .cosmic-home .hero-visual { animation: none; }
   .cosmic-home .gallery-tile img,
   .cosmic-home .gallery-tile:hover img,

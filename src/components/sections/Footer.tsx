@@ -32,7 +32,6 @@ export default function Footer() {
             <a href="mailto:info@jilebi.de">info@jilebi.de</a>
             <a href="tel:+497022904030">+49 7022 904 030</a>
           </div>
-          <div className="footer-illustration" aria-hidden="true" />
         </div>
         <div className="footer-bottom">
           <p>{t('copyright')}</p>

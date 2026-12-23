@@ -146,7 +146,6 @@
 .hero-photo-frame { padding: clamp(.4rem, .7vw, .65rem); border: 1px solid var(--color-sand); border-radius: 3px; background: var(--color-ivory); box-shadow: 0 18px 40px -24px oklch(30% .025 70 / .25); }
 .hero-dish { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-sand); }
 .hero-dish img { object-fit: cover; object-position: center; animation: jilebi-fade 750ms ease-out both; }
-.hero-photo-caption { margin-top: .9rem; font: italic .9rem/1.5 Georgia, serif; color: var(--color-muted); text-align: center; text-wrap: balance; }
 .hero-bottom { border-top: 1px solid var(--color-sand); padding: 1.2rem 0; }
 .hero-bottom a { display: inline-flex; align-items: center; gap: 2rem; min-height: 2rem; color: var(--color-charcoal); }
 .hero-bottom a span { font-size: 1.2rem; }

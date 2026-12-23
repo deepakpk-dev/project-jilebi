@@ -7,7 +7,7 @@ export default function About() {
     <section id="about" className="story-section section-padding">
       <div className="story-layout page-width">
         <div className="story-image">
-          <Image src="/reference/story-room.webp" alt={t('image_alt')} fill sizes="(min-width: 900px) 51vw, 90vw" className="object-cover" />
+          <Image src="/images/jilebi/story-room.webp" alt={t('image_alt')} fill sizes="(min-width: 900px) 51vw, 90vw" className="object-cover" />
           <span className="photo-caption">{t('caption')}</span>
         </div>
         <div className="story-copy">

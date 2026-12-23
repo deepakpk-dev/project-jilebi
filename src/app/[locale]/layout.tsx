@@ -30,7 +30,7 @@ export async function generateMetadata({
       description: t('description'),
       siteName: 'Jilebi',
       url: `/${locale}`,
-      images: ['/hero.jpg'],
+      images: ['/images/jilebi/hero-dish-clean.webp'],
       locale: locale === 'de' ? 'de_DE' : 'en_GB',
       alternateLocale: locale === 'de' ? 'en_GB' : 'de_DE',
       type: 'website',
@@ -39,7 +39,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: t('title'),
       description: t('description'),
-      images: ['/hero.jpg'],
+      images: ['/images/jilebi/hero-dish-clean.webp'],
     },
     alternates: {
       canonical: `/${locale}`,
