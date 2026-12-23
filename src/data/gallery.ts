@@ -1,15 +1,14 @@
-// Add your actual image filenames to /public/gallery/
-// Format: { src: filename, alt: { de: string, en: string } }
+// Approved photographs are served from /public/images/jilebi/.
 export type GalleryImage = {
   src: string
   alt: { de: string; en: string }
 }
 
 export const galleryImages: GalleryImage[] = [
-  { src: 'butter-chicken.jpg', alt: { de: 'Butter Chicken', en: 'Butter Chicken' } },
-  { src: 'interior-1.jpg', alt: { de: 'Restaurantinnenraum', en: 'Restaurant interior' } },
-  { src: 'tandoor.jpg', alt: { de: 'Tandoor-Ofen', en: 'Tandoor oven' } },
-  { src: 'thali.jpg', alt: { de: 'Thali-Gericht', en: 'Thali plate' } },
-  { src: 'dessert.jpg', alt: { de: 'Gulab Jamun Dessert', en: 'Gulab Jamun dessert' } },
-  { src: 'interior-2.jpg', alt: { de: 'Tischdekoration', en: 'Table setting' } },
+  { src: '/images/jilebi/butter-chicken.webp', alt: { de: 'Butter Chicken', en: 'Butter Chicken' } },
+  { src: '/images/jilebi/interior.webp', alt: { de: 'Restaurantinnenraum', en: 'Restaurant Interior' } },
+  { src: '/images/jilebi/cooking-chef.webp', alt: { de: 'Koch bereitet Curry zu', en: 'Chef preparing curry' } },
+  { src: '/images/jilebi/thali.webp', alt: { de: 'Thali-Gericht', en: 'Thali Plate' } },
+  { src: '/images/jilebi/dessert.webp', alt: { de: 'Gulab Jamun Dessert', en: 'Gulab Jamun Dessert' } },
+  { src: '/images/jilebi/table.webp', alt: { de: 'Tischdekoration', en: 'Table Setting' } },
 ]

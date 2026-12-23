@@ -18,14 +18,16 @@
     "eyebrow": "Authentisch Indisch · Nürtingen",
     "headline": "Ein Stück Indien.",
     "headline_accent": "Ganz viel Seele.",
-    "tagline": "Zusammenkommen und genießen. Entdecken Sie die Wärme indischer Küche, mitten im Herzen von Nürtingen.",
+    "tagline": "Warme indische Küche im Herzen von Nürtingen. Frische Zutaten, reiche Aromen und echte Gastfreundschaft.",
     "cta_menu": "Speisekarte",
     "cta_reserve": "Tisch buchen",
-    "image_alt": "Butter Chicken mit Sahne und frischem Koriander, dazu Naan an einem sonnigen Fenster",
-    "image_caption": "Ein bisschen Wärme. Großzügig serviert.",
+    "image_alt": "Dampfendes Butter Chicken im bronzenen Karahi mit frischem Koriander und Naan bei warmem Kerzenlicht",
     "welcome": "Gutes Essen. Gute Gesellschaft.",
     "bottom_note": "Frisch zubereitet. Mit Freude geteilt.",
-    "discover": "Hereinspaziert"
+    "discover": "Hereinspaziert",
+    "fresh": "Frisch zubereitet",
+    "shared": "Großzügig geteilt",
+    "warm_welcome": "Herzlich willkommen"
   },
   "about": {
     "label": "Unsere Geschichte",
@@ -62,10 +64,18 @@
   },
   "reservation": {
     "label": "Tisch reservieren",
-    "title": "Einen Tisch buchen",
+    "title": "Einen Tisch",
+    "title_accent": "buchen",
     "date_label": "Datum wählen",
-    "slot_label": "Uhrzeit wählen",
+    "slot_label": "Tischzeit wählen",
     "loading_slots": "Verfügbare Zeiten werden geladen…",
+    "advance_notice": "Online-Reservierungen sind ab morgen möglich.",
+    "same_day_call": "Für heute: +49 7022 904 030 anrufen",
+    "sitting_guidance": "Bitte kommen Sie zur Startzeit. Ihr Tisch ist bis zur angegebenen Endzeit reserviert.",
+    "arrival_summary": "Ankunft um {start} · Tisch bis {end}",
+    "availability_error": "Die verfügbaren Zeiten konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "retry_availability": "Verfügbare Zeiten neu laden",
+    "retrying_availability": "Zeiten werden neu geladen…",
     "no_slots": "An diesem Tag ist kein passender Tisch frei. Bitte wählen Sie ein anderes Datum.",
     "no_slots_for_party": "Kein freier Tisch bietet Platz für diese Gruppe. Wählen Sie weniger Personen oder ein anderes Datum.",
     "details_label": "Ihre Angaben",
@@ -103,6 +113,9 @@
     "success_body": "Wir haben Ihre Anfrage erhalten und werden Ihnen eine Bestätigung per E-Mail senden.",
     "success_party": "{count, plural, one {# Gast} other {# Gäste}}",
     "success_email": "Bestätigung folgt an {email}.",
+    "demo_notice": "Demo-Buchung zum Ausprobieren: Es wird nichts reserviert, gespeichert oder versendet.",
+    "demo_success_title": "Demo-Buchung abgeschlossen!",
+    "demo_success_body": "Dies ist ein Portfolio-Projekt: Es wurde kein Tisch reserviert, Ihre Angaben wurden nicht gespeichert und es wird keine E-Mail versendet.",
     "success_book_another": "Weitere Reservierung",
     "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
     "error_slot_full": "Diese Uhrzeit ist soeben ausgebucht. Bitte wählen Sie eine andere Zeit — die Verfügbarkeit wurde aktualisiert.",
@@ -112,16 +125,22 @@
     "help": "Sie planen etwas Besonderes?",
     "card_title": "Ein Platz für Genuss.",
     "card_received": "Wir freuen uns auf Sie.",
-    "choose_time_hint": "Wählen Sie Ihre Wunschzeit."
+    "choose_time_hint": "Wählen Sie Ihre Wunschzeit.",
+    "title_end": "für besondere Momente.",
+    "benefit_choose": "Datum, Uhrzeit und Gäste wählen",
+    "benefit_confirmation": "Bestätigung per E-Mail",
+    "benefit_care": "Wir kümmern uns um den Rest",
+    "step_confirmation": "Bestätigung"
   },
   "gallery": {
-    "label": "Einblicke",
+    "label": "Ein Vorgeschmack auf Jilebi",
     "title": "Nehmen Sie",
     "prev": "Vorheriges Bild",
     "next": "Nächstes Bild",
     "close": "Schließen",
     "title_accent": "Platz.",
-    "intro": "Das Essen, der Raum, die kleinen Momente dazwischen. Ein Vorgeschmack auf Ihren Besuch."
+    "intro": "Das Essen, der Raum, die kleinen Momente dazwischen. Ein Vorgeschmack auf Ihren Besuch.",
+    "view_all": "Zur ganzen Galerie"
   },
   "footer": {
     "hours_title": "Öffnungszeiten",
@@ -143,7 +162,8 @@
     "subtitle": "Indische Aromen. Nürtinger Herz.",
     "directions": "Wegbeschreibung",
     "back_top": "Nach oben",
-    "location_title": "Hier finden Sie uns"
+    "location_title": "Hier finden Sie uns",
+    "contact_title": "Kontakt"
   },
   "email": {
     "confirm_subject": "Ihre Reservierung bei Jilebi — Bestätigung",

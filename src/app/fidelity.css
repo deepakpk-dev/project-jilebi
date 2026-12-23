@@ -1,0 +1,247 @@
+/* Measurements follow the supplied 724 × 2172 design. All lettering and
+   controls are live HTML; reference assets contain photos or decoration only. */
+.cosmic-home, body:has(.cosmic-home) .site-nav {
+  --r: calc(100vw / 724);
+  --cosmic-navy: #041127;
+  --cosmic-ink: #040f22;
+  --cosmic-white: #f8f5ee;
+  --cosmic-gold: #dcaa45;
+  --color-muted: #b7bdcc;
+  --color-sand: #263449;
+}
+body:has(.cosmic-home) { background: #041127; }
+.cosmic-home .section-padding { background-repeat: no-repeat; background-size: 100% 100%; }
+.cosmic-home .section-padding::before, .cosmic-home .section-padding::after { display: none; }
+body:has(.cosmic-home) .site-nav { background: #041127 url('/images/jilebi/space/nav-backdrop.webp') center/100% 100%; }
+.cosmic-home .hero-section { background: #041127 url('/images/jilebi/space/hero-backdrop.webp') center/cover no-repeat; }
+.cosmic-home .hero-photo-frame { border: 0; padding: 0; background: transparent; border-radius: 0; box-shadow: none; }
+.cosmic-home .hero-dish { border: 1px solid #dcaa4580; border-radius: clamp(18px, 3vw, 48px); background: transparent; }
+.cosmic-home .hero-visual::before { display: none; }
+.cosmic-home .story-section { background-image: url('/images/jilebi/space/story-backdrop.webp'); }
+.cosmic-home .menu-section { background-image: url('/images/jilebi/space/menu-backdrop.webp'); }
+.cosmic-home .reservation-section { background-image: url('/images/jilebi/space/reservation-backdrop.webp'); }
+.cosmic-home .gallery-section { background-image: url('/images/jilebi/space/gallery-backdrop.webp'); }
+.cosmic-home .site-footer { background-image: url('/images/jilebi/space/footer-backdrop.webp'); }
+.cosmic-home .menu-photo { display: flex; flex-direction: column; }
+.menu-photo-image { position: relative; width: 100%; aspect-ratio: 277 / 172; flex-shrink: 0; }
+.cosmic-home .menu-photo figcaption { position: static; }
+.cosmic-home .photo-caption { background: #081427; }
+.cosmic-home .photo-caption, .cosmic-home .story-signature p { white-space: pre-line; }
+
+/* Readability and anchor offsets must not shrink with the reference artwork. */
+.cosmic-home #main, .cosmic-home section[id], .cosmic-home #contact { scroll-margin-top: 92px; }
+.cosmic-home .hero-values li { font-size: 12px; line-height: 1.4; }
+.cosmic-home .gallery-caption { font-size: 14px; line-height: 1.5; }
+.cosmic-home .gallery-caption > :first-child { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.cosmic-home .menu-item p, .cosmic-home .menu-footnote { font-size: max(14px, .875rem); }
+.cosmic-home .footer-subtitle, .cosmic-home .footer-closed,
+.cosmic-home .footer-grid dl div, .cosmic-home .footer-grid address,
+.cosmic-home .footer-grid a:not(.footer-brand) { font-size: 14px; }
+.cosmic-home .footer-grid h3, .cosmic-home .footer-bottom, .cosmic-home .footer-demo { font-size: 12px; }
+.cosmic-home .footer-grid dl div { flex-wrap: wrap; gap: 0 .75rem; }
+.cosmic-home .footer-grid dd { white-space: nowrap; }
+
+@media (min-width: 900px) {
+  .cosmic-home section[id], .cosmic-home #contact, body:has(.cosmic-home) #main { scroll-margin-top: calc(max(72px, 49 * var(--r)) + 16px); }
+  .cosmic-home .page-width { width: 100%; max-width: none; }
+  body:has(.cosmic-home) .nav-inner { height: max(72px, calc(49 * var(--r))); max-width: none; padding: 0 calc(44 * var(--r)) 0 calc(50 * var(--r)); gap: 0; }
+  body:has(.cosmic-home) .nav-wordmark { font-size: calc(33 * var(--r)); }
+  body:has(.cosmic-home) .site-nav .hidden.lg\:flex { display: flex; gap: calc(24 * var(--r)); }
+  body:has(.cosmic-home) .site-nav .hidden.lg\:flex a { font-size: max(14px, calc(9 * var(--r))); }
+  body:has(.cosmic-home) .site-nav > .nav-inner > .btn-primary { display: inline-flex; }
+  body:has(.cosmic-home) .site-nav .flex.lg\:hidden { display: none; }
+  body:has(.cosmic-home) .mobile-nav-panel { display: none; }
+  body:has(.cosmic-home) .site-nav .btn-primary { min-height: max(44px, calc(29 * var(--r))); padding: calc(7 * var(--r)) calc(16 * var(--r)); font-size: max(12px, calc(7 * var(--r))); gap: calc(22 * var(--r)); border-radius: calc(4 * var(--r)); }
+  body:has(.cosmic-home) .site-nav .btn-primary > span { font-size: calc(12 * var(--r)); }
+  .cosmic-home .section-padding { padding: calc(27 * var(--r)) calc(37 * var(--r)); }
+  .cosmic-home .section-eyebrow { font-size: max(12px, calc(8 * var(--r))); letter-spacing: .16em; line-height: 1.3; margin-bottom: calc(8 * var(--r)); }
+  .cosmic-home .display-title { font-size: calc(37 * var(--r)); line-height: 1.04; letter-spacing: -.035em; text-wrap: initial; }
+  .cosmic-home .body-copy { font-size: max(16px, calc(10.5 * var(--r))); line-height: 1.55; }
+  .cosmic-home .btn-primary, .cosmic-home .btn-outline { min-height: max(44px, calc(31 * var(--r))); padding: calc(8 * var(--r)) calc(20 * var(--r)); gap: calc(22 * var(--r)); font-size: max(12px, calc(7.5 * var(--r))); letter-spacing: .06em; border-radius: calc(4 * var(--r)); }
+  .cosmic-home .btn-primary > span, .cosmic-home .btn-outline > span { font-size: calc(12 * var(--r)); }
+  .cosmic-home .text-link { font-size: max(12px, calc(9 * var(--r))); letter-spacing: .12em; min-height: calc(27 * var(--r)); gap: calc(15 * var(--r)); }
+  .cosmic-home .text-link span { font-size: calc(13 * var(--r)); }
+  .cosmic-home .hero-section { max-width: none; margin: 0; padding: 0 0 0 calc(50 * var(--r)); min-height: calc(366 * var(--r)); background-size: 100% 100%; }
+  .cosmic-home .hero-composition { grid-template-columns: calc(318 * var(--r)) minmax(0, 1fr); gap: calc(11 * var(--r)); padding: calc(28 * var(--r)) 0 calc(36 * var(--r)); min-height: 0; align-items: start; }
+  .cosmic-home .hero-copy { padding: 0; }
+  .cosmic-home .hero-topline { font-size: max(12px, calc(8 * var(--r))); letter-spacing: .14em; line-height: 1.3; margin-bottom: calc(18 * var(--r)); }
+  .cosmic-home .hero-wordmark { font-size: calc(94 * var(--r)); line-height: .8; letter-spacing: -.065em; }
+  .cosmic-home .hero-headline { font-size: calc(34 * var(--r)); line-height: .96; margin-top: calc(5 * var(--r)); letter-spacing: -.035em; }
+  .cosmic-home .hero-description { max-width: calc(235 * var(--r)); font-size: max(16px, calc(11 * var(--r))); line-height: 1.5; margin: calc(12 * var(--r)) 0; }
+  .cosmic-home .hero-actions { gap: calc(10 * var(--r)); flex-wrap: nowrap; }
+  .cosmic-home .hero-actions .btn-primary { min-width: calc(142 * var(--r)); }
+  .cosmic-home .hero-actions .btn-outline { min-width: calc(121 * var(--r)); }
+  .hero-values { align-items: flex-start; gap: calc(21 * var(--r)); margin-top: calc(20 * var(--r)); }
+  .hero-values li { white-space: normal; font-size: max(12px, calc(5.3 * var(--r))); gap: calc(8 * var(--r)); letter-spacing: .02em; }
+  .hero-values svg { width: calc(14 * var(--r)); height: calc(14 * var(--r)); }
+  .cosmic-home .hero-visual { margin-top: calc(5 * var(--r)); }
+  .cosmic-home .hero-dish { aspect-ratio: 344 / 288; }
+  .cosmic-home .story-section { min-height: calc(357 * var(--r)); }
+  .cosmic-home .story-layout { grid-template-columns: calc(365 * var(--r)) minmax(0, 1fr); gap: calc(38 * var(--r)); align-items: start; }
+  .cosmic-home .story-image { height: calc(302 * var(--r)); border-radius: calc(13 * var(--r)); }
+  .cosmic-home .story-image::after { inset: calc(12 * var(--r)) calc(-14 * var(--r)) calc(-12 * var(--r)) calc(12 * var(--r)); border-radius: calc(14 * var(--r)) calc(28 * var(--r)) calc(28 * var(--r)) calc(14 * var(--r)); }
+  .cosmic-home .story-image img { object-position: center; border-radius: inherit; }
+  .cosmic-home .photo-caption { bottom: calc(12 * var(--r)); left: calc(17 * var(--r)); right: auto; font-size: max(16px, calc(11 * var(--r))); line-height: 1.2; width: calc(128 * var(--r)); padding: calc(8 * var(--r)) calc(12 * var(--r)); border-radius: 0; }
+  .cosmic-home .story-title { max-width: none; font-size: calc(33 * var(--r)); letter-spacing: -.045em; }
+  .cosmic-home .story-intro { font: calc(12 * var(--r))/1.5 Georgia, serif; margin: calc(12 * var(--r)) 0 calc(6 * var(--r)); max-width: none; }
+  .cosmic-home .story-copy .body-copy { font-size: max(16px, calc(10.5 * var(--r))); line-height: 1.6; }
+  .cosmic-home .story-copy .text-link { margin-top: calc(8 * var(--r)); }
+  .cosmic-home .story-signature { margin-top: calc(17 * var(--r)); gap: calc(13 * var(--r)); }
+  .cosmic-home .story-signature > span { font-size: calc(46 * var(--r)); line-height: .8; }
+  .cosmic-home .story-signature p { position: relative; font-size: calc(12.5 * var(--r)); line-height: 1.5; max-width: calc(135 * var(--r)); padding-top: calc(4 * var(--r)); }
+  .cosmic-home .story-signature p::after { position: absolute; bottom: .2em; left: 100%; width: calc(21 * var(--r)); margin: 0 0 0 calc(13 * var(--r)); }
+  .cosmic-home .menu-section { min-height: calc(393 * var(--r)); padding: calc(22 * var(--r)) calc(44 * var(--r)) calc(23 * var(--r)) calc(42 * var(--r)); }
+  .cosmic-home .section-heading-row { gap: calc(30 * var(--r)); margin-bottom: calc(23 * var(--r)); }
+  .cosmic-home .menu-section .section-heading-row { margin: 0 0 calc(-14 * var(--r)); padding-left: calc(10 * var(--r)); align-items: center; }
+  .cosmic-home .section-heading-row > .body-copy { max-width: calc(200 * var(--r)); font-size: max(14px, calc(9.5 * var(--r))); line-height: 1.4; margin-bottom: 0; }
+  .cosmic-home .menu-layout { grid-template-columns: calc(277 * var(--r)) minmax(0, 1fr); gap: calc(17 * var(--r)); align-items: start; }
+  .cosmic-home .menu-photo { height: auto; margin-top: calc(28 * var(--r)); border-radius: calc(10 * var(--r)); }
+  .cosmic-home .menu-photo-image { height: calc(172 * var(--r)); }
+  .cosmic-home .menu-photo figcaption { min-height: calc(65 * var(--r)); padding: calc(8 * var(--r)) calc(15 * var(--r)); gap: calc(3 * var(--r)); }
+  .cosmic-home .menu-photo figcaption > :first-child { font-size: max(12px, calc(7.3 * var(--r))); font-weight: 600; }
+  .cosmic-home .menu-photo figcaption strong { font-size: max(18px, calc(13 * var(--r))); line-height: 1.3; }
+  .cosmic-home .menu-photo figcaption > .menu-photo-description { font-size: max(14px, calc(8.5 * var(--r))); line-height: 1.3; }
+  .cosmic-home .menu-tabs { gap: calc(20 * var(--r)); border-bottom: 1px solid var(--color-sand); }
+  .cosmic-home .menu-tabs button { min-height: max(44px, calc(25 * var(--r))); padding: 0 0 calc(9 * var(--r)); font-size: max(12px, calc(8 * var(--r))); letter-spacing: .06em; border: 0; width: auto; }
+  .cosmic-home .menu-item { padding: calc(14 * var(--r)) calc(7 * var(--r)); grid-template-columns: calc(18 * var(--r)) 1fr auto; gap: calc(9 * var(--r)); min-height: calc(63 * var(--r)); }
+  .cosmic-home .menu-item:first-child { padding-top: calc(24 * var(--r)); min-height: calc(75 * var(--r)); }
+  .cosmic-home .menu-item:last-child { min-height: calc(73 * var(--r)); }
+  .cosmic-home .menu-item h3 { font-size: max(18px, calc(12 * var(--r))); line-height: 1.4; gap: calc(7 * var(--r)); }
+  .cosmic-home .menu-item h3 svg { width: 18px; height: 18px; }
+  .cosmic-home .menu-item p { font-size: max(14px, calc(8.5 * var(--r))); line-height: 1.5; margin-top: calc(4 * var(--r)); }
+  .cosmic-home .menu-number { font-size: max(12px, calc(10 * var(--r))); padding-top: calc(1 * var(--r)); }
+  .cosmic-home .menu-price { font-size: max(18px, calc(12 * var(--r))); line-height: 1.5; }
+  .cosmic-home .menu-legend { gap: calc(25 * var(--r)); margin-top: calc(10 * var(--r)); font-size: max(12px, calc(6.5 * var(--r))); }
+  .cosmic-home .menu-legend > span { gap: calc(10 * var(--r)); }
+  .cosmic-home .menu-legend svg { width: 20px; height: 20px; }
+  .cosmic-home .menu-footnote { font-size: max(14px, calc(7 * var(--r))); line-height: 1.4; margin-top: calc(10 * var(--r)); }
+  .cosmic-home .reservation-section { min-height: calc(391 * var(--r)); padding: calc(28 * var(--r)) calc(35 * var(--r)) calc(20 * var(--r)) calc(51 * var(--r)); }
+  .cosmic-home .reservation-layout { grid-template-columns: calc(229 * var(--r)) minmax(0, 1fr); grid-template-areas: 'intro booking' 'help booking'; grid-template-rows: auto 1fr; gap: calc(26 * var(--r)) calc(18 * var(--r)); }
+  .cosmic-home .reservation-intro .display-title { font-size: calc(33 * var(--r)); line-height: 1.03; }
+  .cosmic-home .reservation-title-end { font-size: .87em; }
+  .cosmic-home .reservation-intro > .body-copy { margin-top: calc(12 * var(--r)); max-width: calc(205 * var(--r)); font-size: max(16px, calc(10 * var(--r))); line-height: 1.5; }
+  .reservation-benefits { gap: calc(17 * var(--r)); margin-top: calc(27 * var(--r)); }
+  .reservation-benefits li { gap: calc(17 * var(--r)); font-size: max(14px, calc(9 * var(--r))); }
+  .reservation-benefits svg { width: calc(22 * var(--r)); height: calc(22 * var(--r)); }
+  .cosmic-home .reservation-help { gap: calc(12 * var(--r)); padding-top: calc(17 * var(--r)); margin: 0; max-width: calc(170 * var(--r)); font-size: max(14px, calc(8 * var(--r))); }
+  .reservation-help > svg { width: calc(25 * var(--r)); height: calc(25 * var(--r)); }
+  .cosmic-home .reservation-help a { margin-top: calc(3 * var(--r)); font-size: max(16px, calc(10 * var(--r))); }
+  .cosmic-home .reservation-booking { min-height: calc(345 * var(--r)); border-radius: calc(12 * var(--r)); }
+  .cosmic-home .booking-heading { padding: calc(17 * var(--r)) calc(18 * var(--r)) calc(10 * var(--r)); gap: calc(10 * var(--r)); }
+  .cosmic-home .booking-kicker { display: block; font-size: max(12px, calc(6.7 * var(--r))); margin-bottom: calc(4 * var(--r)); }
+  .cosmic-home .booking-heading h3 { font-size: calc(22 * var(--r)); line-height: 1.1; }
+  .cosmic-home .booking-monogram { display: block; font-size: calc(34 * var(--r)); }
+  .cosmic-home .booking-progress { margin: 0 calc(10 * var(--r)); padding: calc(7 * var(--r)) calc(13 * var(--r)); gap: calc(15 * var(--r)); }
+  .cosmic-home .booking-progress li { font-size: max(12px, calc(7.2 * var(--r))); gap: calc(9 * var(--r)); }
+  .cosmic-home .booking-step-number { width: calc(19 * var(--r)); height: calc(19 * var(--r)); font-size: max(12px, calc(7 * var(--r))); }
+  .cosmic-home .booking-table-grid { grid-template-columns: 1fr 1fr; margin: 0 calc(10 * var(--r)) calc(10 * var(--r)); min-height: calc(233 * var(--r)); border: 1px solid var(--color-sand); border-top: 0; border-radius: 0 0 9px 9px; }
+  .cosmic-home .booking-calendar-panel { display: flex; flex-direction: column; padding: calc(13 * var(--r)) calc(14 * var(--r)) calc(12 * var(--r)); border-right: 1px solid var(--color-sand); }
+  .cosmic-home .reservation-booking .field-label { font-size: max(14px, calc(8 * var(--r))); line-height: 1.3; margin-bottom: calc(6 * var(--r)); font-weight: 400; }
+  .cosmic-home .booking-calendar-panel > .field-label { order: 0; }
+  .cosmic-home .booking-calendar-panel > .reservation-calendar { order: 1; }
+  .cosmic-home .booking-calendar-note { order: 2; font-size: max(12px, calc(6.3 * var(--r))); margin-top: calc(9 * var(--r)); gap: calc(5 * var(--r)); }
+  .cosmic-home .booking-policy { order: 3; font-size: max(12px, calc(5.8 * var(--r))); line-height: 1.5; margin: calc(8 * var(--r)) 0 0; }
+  .cosmic-home .booking-policy a { min-height: 44px; display: inline-flex; }
+  .cosmic-home .reservation-calendar.rdp-root { --rdp-day-height: max(44px, calc(20 * var(--r))); --rdp-day_button-height: max(44px, calc(20 * var(--r))); --rdp-day_button-border-radius: calc(4 * var(--r)); --rdp-nav-height: max(44px, calc(25 * var(--r))); }
+  .cosmic-home .reservation-calendar .rdp-month_caption { height: max(44px, calc(25 * var(--r))); padding: calc(6 * var(--r)) 88px calc(6 * var(--r)) calc(8 * var(--r)); border: 1px solid var(--color-sand); border-radius: calc(4 * var(--r)); font: 500 max(14px, calc(7.5 * var(--r)))/1.3 var(--font-sans), sans-serif; }
+  .cosmic-home .reservation-calendar .rdp-nav { height: max(44px, calc(25 * var(--r))); gap: 0; }
+  .cosmic-home .reservation-calendar .rdp-button_previous, .cosmic-home .reservation-calendar .rdp-button_next { width: 44px; height: max(44px, calc(25 * var(--r))); border: 0; background: transparent; }
+  .cosmic-home .reservation-calendar .rdp-chevron { width: calc(11 * var(--r)); height: calc(11 * var(--r)); }
+  .cosmic-home .reservation-calendar .rdp-weekday { font-size: max(11px, calc(5.7 * var(--r))); padding: calc(8 * var(--r)) 0 calc(6 * var(--r)); }
+  .cosmic-home .reservation-calendar .rdp-day_button { font-size: max(14px, calc(6.5 * var(--r))); }
+  .cosmic-home .reservation-calendar .rdp-month_grid { border-spacing: 0 calc(1 * var(--r)); }
+  .cosmic-home .booking-options { padding: calc(13 * var(--r)) calc(14 * var(--r)); }
+  .cosmic-home .booking-guest-control { border-radius: calc(4 * var(--r)); }
+  .cosmic-home .booking-guest-control > svg { width: calc(14 * var(--r)); height: calc(14 * var(--r)); left: calc(8 * var(--r)); }
+  .cosmic-home .booking-guest-select { min-height: max(44px, calc(27 * var(--r))); padding: calc(5 * var(--r)) calc(6 * var(--r)) calc(5 * var(--r)) calc(30 * var(--r)); font-size: max(14px, calc(8 * var(--r))); }
+  .cosmic-home .booking-times { margin-top: calc(12 * var(--r)); min-height: 0; }
+  .cosmic-home .booking-date-caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cosmic-home .booking-sitting-guidance { font-size: max(12px, calc(6 * var(--r))); line-height: 1.5; margin: 0 0 calc(6 * var(--r)); }
+  .cosmic-home .booking-time-slots { gap: calc(5 * var(--r)); }
+  .cosmic-home .booking-time-slot { min-height: max(44px, calc(25 * var(--r))); padding: calc(5 * var(--r)) calc(8 * var(--r)); font-size: max(14px, calc(8 * var(--r))); border-radius: calc(4 * var(--r)); }
+  .cosmic-home .booking-slot-check { width: calc(10 * var(--r)); height: calc(10 * var(--r)); font-size: calc(6 * var(--r)); }
+  .cosmic-home .booking-action-bar { padding: calc(12 * var(--r)) calc(18 * var(--r)); }
+  .cosmic-home .booking-summary { flex: 1; max-width: none; }
+  .cosmic-home .booking-next { min-width: 9rem; min-height: max(44px, calc(29 * var(--r))); }
+  .cosmic-home .booking-availability-error, .cosmic-home .booking-empty, .cosmic-home .booking-loading > span { font-size: max(14px, calc(8 * var(--r))); line-height: 1.5; }
+  .cosmic-home .booking-retry { font-size: max(12px, calc(6.5 * var(--r))); padding-inline: calc(6 * var(--r)); min-height: max(44px, calc(27 * var(--r))); width: 100%; margin-top: calc(8 * var(--r)); }
+  .cosmic-home .booking-slot-skeletons { gap: calc(5 * var(--r)); }
+  .cosmic-home .booking-slot-skeletons > span { min-height: calc(25 * var(--r)); padding: calc(8 * var(--r)); }
+  .cosmic-home .gallery-section { min-height: calc(405 * var(--r)); padding: calc(22 * var(--r)) calc(36 * var(--r)) calc(28 * var(--r)); }
+  .cosmic-home .gallery-heading-row { margin: 0 0 calc(12 * var(--r)); padding-inline: calc(15 * var(--r)); align-items: center; }
+  .cosmic-home .gallery-title { font-size: calc(35 * var(--r)); line-height: 1.05; }
+  .cosmic-home .gallery-heading-row > .body-copy { max-width: calc(210 * var(--r)); }
+  .cosmic-home .gallery-grid { grid-template-columns: 202fr 144fr 16fr 144fr 123fr; grid-template-rows: 1fr 1fr; height: calc(235 * var(--r)); gap: calc(8 * var(--r)) calc(6 * var(--r)); }
+  .cosmic-home .gallery-grid li:first-child { grid-area: 1 / 1 / 3 / 2; }
+  .cosmic-home .gallery-grid li:nth-child(2) { grid-area: 1 / 2; }
+  .cosmic-home .gallery-grid li:nth-child(3) { grid-area: 1 / 3 / 2 / 5; }
+  .cosmic-home .gallery-grid li:nth-child(4) { grid-area: 2 / 2 / 3 / 4; }
+  .cosmic-home .gallery-grid li:nth-child(5) { grid-area: 2 / 4; }
+  .cosmic-home .gallery-grid li:last-child { grid-area: 1 / 5 / 3 / 6; }
+  .cosmic-home .gallery-tile-image, .cosmic-home .gallery-grid li:first-child .gallery-tile-image, .cosmic-home .gallery-grid li:last-child .gallery-tile-image { min-height: 0; border-radius: calc(7 * var(--r)); }
+  .cosmic-home .gallery-caption { flex: 0 0 auto; font-size: max(14px, calc(7.5 * var(--r))); line-height: 1.3; padding: calc(4 * var(--r)) 0 0; }
+  .gallery-action { margin-top: calc(20 * var(--r)); }
+  .cosmic-home .gallery-action .btn-outline { padding: calc(8 * var(--r)) calc(26 * var(--r)); min-height: max(44px, calc(33 * var(--r))); font-size: max(12px, calc(8 * var(--r))); gap: calc(14 * var(--r)); }
+  .cosmic-home .site-footer { min-height: calc(210 * var(--r)); padding: calc(32 * var(--r)) calc(42 * var(--r)) calc(12 * var(--r)); }
+  .cosmic-home .footer-grid { width: max(74%, 760px); max-width: 100%; margin: 0; grid-template-columns: 146fr 133fr 125fr 126fr; gap: 0; padding: 0 0 calc(28 * var(--r)); }
+  .cosmic-home .footer-grid > div:nth-child(n+2):nth-child(-n+4) { padding-left: calc(25 * var(--r)); }
+  .cosmic-home .footer-grid .footer-brand { font-size: calc(48 * var(--r)); line-height: .9; }
+  .cosmic-home .footer-subtitle { font-size: max(14px, calc(7.5 * var(--r))); line-height: 1.5; margin-top: calc(9 * var(--r)); white-space: normal; }
+  .cosmic-home .footer-grid h3 { font-size: max(12px, calc(6.7 * var(--r))); margin: calc(3 * var(--r)) 0 calc(10 * var(--r)); }
+  .cosmic-home .footer-grid dl div { font-size: max(14px, calc(7.5 * var(--r))); line-height: 1.8; gap: calc(13 * var(--r)); justify-content: flex-start; }
+  .cosmic-home .footer-grid address, .cosmic-home .footer-grid a:not(.footer-brand) { font-size: max(14px, calc(7.5 * var(--r))); line-height: 1.8; }
+  .cosmic-home .footer-grid a:not(.footer-brand) { min-height: 44px; }
+  .cosmic-home .footer-closed { font-size: max(14px, calc(7.5 * var(--r))); margin-top: calc(8 * var(--r)); }
+  .cosmic-home .footer-directions { margin-top: calc(4 * var(--r)); }
+  .cosmic-home .footer-bottom { position: relative; gap: calc(14 * var(--r)); padding-top: calc(15 * var(--r)); font-size: max(12px, calc(6.3 * var(--r))); border: 0; }
+  .cosmic-home .footer-bottom::before { content: ''; position: absolute; top: -1px; left: calc(-42 * var(--r)); right: calc(-42 * var(--r)); border-top: 1px solid #a5874b40; }
+  .cosmic-home .footer-bottom > div { gap: calc(16 * var(--r)); }
+  .cosmic-home .footer-bottom a { min-height: 44px; }
+  .cosmic-home .footer-demo { font-size: max(12px, calc(5.7 * var(--r))); margin-top: calc(8 * var(--r)); }
+  html[lang='de'] .cosmic-home .hero-headline { font-size: calc(32 * var(--r)); }
+  html[lang='de'] .cosmic-home .reservation-intro .display-title { font-size: calc(30 * var(--r)); }
+  html[lang='de'] .cosmic-home .menu-tabs { gap: calc(10 * var(--r)); }
+  html[lang='de'] .cosmic-home .menu-tabs button { font-size: max(12px, calc(7 * var(--r))); }
+}
+
+/* Keep the hero actions above the fold on laptop screens. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .cosmic-home .menu-footnote { float: none; width: auto; margin-top: 1rem; }
+  .cosmic-home .footer-bottom { flex-wrap: wrap; }
+  .cosmic-home .site-footer { background-size: 100% auto; background-position: center bottom; padding-bottom: clamp(180px, 26vw, 300px); }
+}
+
+@media (min-width: 900px) and (max-height: 800px) {
+  .cosmic-home .hero-composition { padding-top: min(calc(28 * var(--r)), 4vh); }
+  .cosmic-home .hero-wordmark { font-size: min(calc(94 * var(--r)), 20vh); }
+  .cosmic-home .hero-headline { font-size: min(calc(34 * var(--r)), 8vh); }
+  html[lang='de'] .cosmic-home .hero-headline { font-size: min(calc(32 * var(--r)), 8vh); }
+}
+
+@media (max-width: 899px) {
+  .cosmic-home .hero-values { flex-wrap: wrap; gap: .75rem 1rem; }
+  .cosmic-home .hero-values li { flex-basis: 9rem; }
+  .cosmic-home .menu-tabs button { font-size: 12px; }
+  .cosmic-home .menu-legend { font-size: 12px; }
+  .cosmic-home .section-padding { background-size: auto 100%; background-position: center; }
+  .cosmic-home .site-footer { background-color: var(--cosmic-navy); background-size: 100% auto; background-position: center bottom; padding-bottom: clamp(150px, 32vw, 280px); }
+  .cosmic-home .menu-photo { height: auto; }
+  .cosmic-home .hero-topline > span { display: inline; }
+  .cosmic-home .hero-values li { flex: 1 1 9rem; min-width: 0; max-width: none; }
+  .cosmic-home .hero-dish { aspect-ratio: 344 / 288; }
+  .cosmic-home .story-image { height: auto; aspect-ratio: 363 / 299; }
+  .cosmic-home .photo-caption { bottom: 3%; left: 4%; padding: .75rem; width: 43%; }
+}
+
+@media (max-width: 599px) {
+  body:has(.cosmic-home) .site-nav .btn-primary,
+  .cosmic-home .hero-topline,
+  .cosmic-home .hero-actions .btn-primary,
+  .cosmic-home .hero-actions .btn-outline { font-size: 12px; }
+  .cosmic-home .booking-progress li { flex-direction: column; align-items: flex-start; font-size: 12px; gap: .4rem; hyphens: auto; }
+  .cosmic-home .booking-step-number { font-size: 12px; }
+}
+
+@media (max-width: 359px) {
+  body:has(.cosmic-home) .nav-wordmark { font-size: 2rem; }
+}

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase'
+import { getDemoSlots, isDatabaseUnreachable } from '@/lib/demo-booking'
 import { getUtcDayOfWeek, isValidDateOnly, isWithinReservationWindow } from '@/lib/request-security'
 
 
@@ -19,12 +20,16 @@ export async function GET(req: NextRequest) {
 
   // The response is public, but booked-seat totals depend on reservations,
   // which stay service-role-only under RLS to protect guest PII.
-  const { data: slots, error: slotsError } = await getSupabaseAdmin()
+  const { data: slots, error: slotsError, status } = await getSupabaseAdmin()
     .from('time_slots')
     .select('id, start_time, end_time, max_capacity')
     .eq('day_of_week', dayOfWeek)
     .eq('is_blocked', false)
 
+  if (slotsError && isDatabaseUnreachable(status)) {
+    console.warn('[availability] database unreachable, serving demo times:', slotsError.message)
+    return NextResponse.json({ demo: true, slots: getDemoSlots(dayOfWeek) })
+  }
   if (slotsError) {
     console.error('[availability] slots query failed:', slotsError)
     return NextResponse.json({ error: 'Unable to load availability' }, { status: 500 })

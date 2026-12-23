@@ -359,7 +359,8 @@ test.describe('Mobile layout', () => {
     await page.goto('/de')
 
     const phoneLinks = page.locator('a[href^="tel:"]')
-    await expect(phoneLinks).toHaveCount(2)
+    // Same-day booking guidance, special occasions, and footer contact.
+    await expect(phoneLinks).toHaveCount(3)
     for (const phoneLink of await phoneLinks.all()) {
       await expect(phoneLink).toHaveAttribute('href', 'tel:+497022904030')
     }

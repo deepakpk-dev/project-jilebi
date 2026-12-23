@@ -119,19 +119,19 @@ export default function Lightbox({
           e.stopPropagation()
           onPrev()
         }}
-        className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 rounded-full bg-charcoal text-ivory hover:bg-gold-ink focus-visible:outline-ivory p-3 transition-colors"
+        className="absolute z-10 left-3 sm:left-6 top-1/2 -translate-y-1/2 rounded-full bg-charcoal text-ivory hover:bg-gold-ink focus-visible:outline-ivory p-3 transition-colors"
         aria-label={prevLabel}
       >
         <ChevronLeft />
       </button>
 
       <div
-        className="relative w-full max-w-4xl mx-12 sm:mx-20"
+        className="relative w-full max-w-4xl mx-4 sm:mx-20"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="relative w-full aspect-[3/2] max-h-[80vh]">
+        <div className="relative w-full h-[80svh] max-h-[56rem]">
           <Image
-            src={`/gallery/${src}`}
+            src={src}
             alt={alt}
             fill
             sizes="80vw"

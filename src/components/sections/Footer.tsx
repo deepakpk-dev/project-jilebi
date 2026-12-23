@@ -7,13 +7,9 @@ export default function Footer() {
   return (
     <footer id="contact" className="site-footer section-padding">
       <div className="page-width">
-        <div className="footer-heading">
-          <h2>{t('title')}</h2>
-          <a href="#main" className="footer-top" aria-label={t('back_top')}>↑</a>
-        </div>
         <div className="footer-grid">
           <div>
-            <p className="footer-brand">Jilebi.</p>
+            <a href="#main" className="footer-brand" aria-label={t('back_top')}>Jilebi<span aria-hidden="true">.</span></a>
             <p className="footer-subtitle">{t('subtitle')}</p>
           </div>
           <div>
@@ -32,22 +28,20 @@ export default function Footer() {
             </a>
           </div>
           <div>
-            <h3>{t('email_label')} / {t('phone_label')}</h3>
+            <h3>{t('contact_title')}</h3>
             <a href="mailto:info@jilebi.de">info@jilebi.de</a>
             <a href="tel:+497022904030">+49 7022 904 030</a>
           </div>
         </div>
         <div className="footer-bottom">
-          <p>
-            {t('copyright')}
-            <a href="https://builtbydeepak.com/" target="_blank" rel="noreferrer" className="underline underline-offset-4">{t('credit')}</a>
-          </p>
-          <p className="footer-demo">{t('demo_notice')}</p>
+          <p>{t('copyright')}</p>
+          <a href="https://builtbydeepak.com/" target="_blank" rel="noreferrer" className="footer-credit">{t('credit')}</a>
           <div>
             <Link href="/impressum">{t('impressum')}</Link>
             <Link href="/datenschutz">{t('datenschutz')}</Link>
           </div>
         </div>
+        <p className="footer-demo">{t('demo_notice')}</p>
       </div>
     </footer>
   )

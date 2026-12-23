@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="#C99D46" stroke-width="1.1">
+<g transform="translate(200 200)"><circle r="34"/><circle r="44"/><circle r="80"/><circle r="114"/><circle r="121"/><circle r="175"/><circle r="181"/>
+<g id="petal"><path d="M0-43C-43-67-30-94 0-112 30-94 43-67 0-43ZM0-55C-25-71-20-87 0-99 20-87 25-71 0-55ZM0-121c-35-22-31-48 0-76 31 28 35 54 0 76ZM0-135c-18-14-19-31 0-49 19 18 18 35 0 49Z"/><path d="m0-58 7-18-7-12-7 12Zm0-83 6-16-6-12-6 12Z"/><circle cy="-105" r="2"/><path d="M-18-118q-27-14-28-42 24 6 28 42ZM18-118q27-14 28-42-24 6-28 42Z"/></g>
+<use href="#petal" transform="rotate(30)"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(150)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(210)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(300)"/><use href="#petal" transform="rotate(330)"/>
+<path d="m0-30 8 16 19-1-9 16 9 16-19-1L0 32l-8-16-19 1 9-16-9-16 19 1Z"/>
+</g></svg>

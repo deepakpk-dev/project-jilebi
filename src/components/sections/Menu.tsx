@@ -7,7 +7,7 @@ import { menu, MenuCategory } from '@/data/menu'
 import DietaryGlyph from '@/components/ui/DietaryGlyph'
 
 const categories: MenuCategory[] = ['starters', 'mains', 'desserts', 'drinks']
-const categoryImages: Record<MenuCategory, string> = { starters: 'samosas.jpg', mains: 'butter-chicken.jpg', desserts: 'dessert.jpg', drinks: 'mango-lassi.jpg' }
+const categoryImages: Record<MenuCategory, string> = { starters: '/images/jilebi/samosas.webp', mains: '/images/jilebi/butter-chicken.webp', desserts: '/images/jilebi/dessert.webp', drinks: '/images/jilebi/mango-lassi.webp' }
 
 export default function Menu() {
   const t = useTranslations('menu')
@@ -26,8 +26,8 @@ export default function Menu() {
         </div>
         <div className="menu-layout">
           <figure className="menu-photo">
-            <Image key={activeCategory} src={`/gallery/${categoryImages[activeCategory]}`} alt={t(`image_alt.${activeCategory}`)} fill sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover animate-fade" />
-            <figcaption><span>{t('photo_note')}</span><span>{t(`categories.${activeCategory}`)}</span></figcaption>
+            <div className="menu-photo-image"><Image key={activeCategory} src={categoryImages[activeCategory]} alt={t(`image_alt.${activeCategory}`)} fill sizes="(min-width: 900px) 39vw, 90vw" className="object-cover animate-fade" /></div>
+            <figcaption><span>{t('photo_note')}</span><strong>{locale === 'en' ? menu[activeCategory][0].nameEN : menu[activeCategory][0].nameDE}</strong><span className="menu-photo-description">{locale === 'en' ? menu[activeCategory][0].descEN : menu[activeCategory][0].descDE}.</span></figcaption>
           </figure>
           <div className="menu-content">
             <div role="tablist" aria-label={t('label')} className="menu-tabs">

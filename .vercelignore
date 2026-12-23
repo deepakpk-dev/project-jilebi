@@ -1,0 +1,11 @@
+# Local design sources and verification artifacts are not deployment inputs.
+/output/
+/.playwright-cli/
+/.impeccable/
+/docs/
+/e2e/
+/coverage/
+/test-results/
+/playwright-report/
+.env*
+*.png
