@@ -115,4 +115,51 @@ describe('GET /api/availability', () => {
     expect(body.slots[0].available).toBe(true)
     expect(body.slots[0].booked).toBe(5)
   })
+
+  function mockSlotsFailure(status: number) {
+    mockFrom.mockReturnValueOnce({
+      select: () => ({
+        eq: () => ({
+          eq: () => Promise.resolve({ data: null, error: { message: 'failed' }, status }),
+        }),
+      }),
+    })
+  }
+
+  it.each([0, 540])('offers labelled demo times when the database is unreachable (%i)', async (status) => {
+    const consoleWarn = jest.spyOn(console, 'warn').mockImplementation(() => undefined)
+    mockSlotsFailure(status)
+
+    const res = await GET(new NextRequest('http://localhost/api/availability?date=2026-04-15'))
+    consoleWarn.mockRestore()
+
+    expect(res.status).toBe(200)
+    const body = await res.json()
+    expect(body.demo).toBe(true)
+    expect(body.slots.map((slot: { start_time: string }) => slot.start_time)).toEqual([
+      '12:00:00',
+      '18:00:00',
+      '20:00:00',
+    ])
+  })
+
+  it('keeps Mondays closed in demo mode', async () => {
+    const consoleWarn = jest.spyOn(console, 'warn').mockImplementation(() => undefined)
+    mockSlotsFailure(0)
+
+    const res = await GET(new NextRequest('http://localhost/api/availability?date=2026-04-20'))
+    consoleWarn.mockRestore()
+
+    expect(await res.json()).toEqual({ demo: true, slots: [] })
+  })
+
+  it('still reports a query error from a working database', async () => {
+    const consoleError = jest.spyOn(console, 'error').mockImplementation(() => undefined)
+    mockSlotsFailure(403)
+
+    const res = await GET(new NextRequest('http://localhost/api/availability?date=2026-04-15'))
+    consoleError.mockRestore()
+
+    expect(res.status).toBe(500)
+  })
 })

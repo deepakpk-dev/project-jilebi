@@ -4,6 +4,7 @@
 import { POST } from './route'
 import { NextRequest } from 'next/server'
 import { sendConfirmationEmail } from '@/lib/resend'
+import { getDemoSlots } from '@/lib/demo-booking'
 
 const mockFrom = jest.fn()
 const mockAfterCallbacks: Array<() => void | Promise<void>> = []
@@ -176,5 +177,31 @@ describe('POST /api/reservations', () => {
     })
     const res = await POST(req)
     expect(res.status).toBe(403)
+  })
+
+  it('completes a demo booking without storing it or sending an email', async () => {
+    const [slot] = getDemoSlots(3)
+    const req = new NextRequest('http://localhost/api/reservations', {
+      method: 'POST',
+      body: JSON.stringify({ ...validBody, time_slot_id: slot.id }),
+    })
+    const res = await POST(req)
+
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual({ demo: true })
+    expect(mockFrom).not.toHaveBeenCalled()
+    expect(mockAfterCallbacks).toHaveLength(0)
+    expect(sendConfirmationEmail).not.toHaveBeenCalled()
+  })
+
+  it('rejects a demo slot that belongs to another day', async () => {
+    const [slot] = getDemoSlots(4)
+    const req = new NextRequest('http://localhost/api/reservations', {
+      method: 'POST',
+      body: JSON.stringify({ ...validBody, time_slot_id: slot.id }),
+    })
+
+    expect((await POST(req)).status).toBe(400)
+    expect(mockFrom).not.toHaveBeenCalled()
   })
 })

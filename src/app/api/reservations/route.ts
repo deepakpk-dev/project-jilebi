@@ -1,6 +1,7 @@
 import { after, NextRequest, NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase'
 import { sendConfirmationEmail } from '@/lib/resend'
+import { getDemoSlots, isDemoSlotId } from '@/lib/demo-booking'
 import { rateLimit } from '@/lib/rate-limit'
 import {
   getClientIp,
@@ -91,6 +92,17 @@ export async function POST(req: NextRequest) {
   }
   if (typeof body.notes === 'string' && body.notes.length > MAX_NOTES_LENGTH) {
     return NextResponse.json({ error: 'notes is too long' }, { status: 400 })
+  }
+
+  // Demo times are only offered while the database is unreachable. The request
+  // is validated as usual, but nothing is stored and no email is sent.
+  if (isDemoSlotId(body.time_slot_id)) {
+    const isBookable = getDemoSlots(getUtcDayOfWeek(body.date)).some(
+      (demoSlot) => demoSlot.id === body.time_slot_id
+    )
+    return isBookable
+      ? NextResponse.json({ demo: true })
+      : NextResponse.json({ error: 'Selected time slot is not available' }, { status: 400 })
   }
 
   const { data: slot, error: slotError } = await getSupabaseAdmin()

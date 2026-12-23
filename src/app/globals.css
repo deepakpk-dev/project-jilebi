@@ -452,6 +452,7 @@
 .booking-details, .booking-success { padding: 1.75rem 2rem 2rem; }
 .booking-selected-table { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1.25rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--color-sand); }
 .booking-details .section-eyebrow { margin-bottom: 1.25rem; }
+.booking-demo-notice { margin: 0; padding: 0 1.25rem 1rem; font-size: .875rem; line-height: 1.5; color: var(--color-charcoal); }
 .booking-field-guidance { margin: -.5rem 0 1.5rem; font-size: .875rem; line-height: 1.6; color: var(--color-muted); }
 .booking-field-hint { margin-top: .5rem; font-size: .8125rem; line-height: 1.6; color: var(--color-muted); }
 .booking-field {

@@ -23,10 +23,11 @@ type ConfirmedBooking = {
   party_size: number
   email: string
   name: string
+  demo: boolean
 }
 
 type FormErrors = Partial<Record<'name' | 'email' | 'phone', string>>
-type AvailabilityCacheEntry = { slots: Slot[]; fetchedAt: number }
+type AvailabilityCacheEntry = { slots: Slot[]; demo: boolean; fetchedAt: number }
 
 const AVAILABILITY_CACHE_TTL_MS = 30_000
 
@@ -64,6 +65,7 @@ export default function Reservation() {
   const [submitting, setSubmitting] = useState(false)
   const [confirmed, setConfirmed] = useState<ConfirmedBooking | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [demoMode, setDemoMode] = useState(false)
   const [availabilityFailed, setAvailabilityFailed] = useState(false)
   const abortRef = useRef<AbortController | null>(null)
   const availabilityCacheRef = useRef(new Map<string, AvailabilityCacheEntry>())
@@ -94,6 +96,7 @@ export default function Reservation() {
     const cached = availabilityCacheRef.current.get(dateKey)
     if (cached && Date.now() - cached.fetchedAt < AVAILABILITY_CACHE_TTL_MS) {
       setSlots(cached.slots)
+      setDemoMode(cached.demo)
       setAvailabilityFailed(false)
       setLoadingSlots(false)
       return
@@ -112,11 +115,14 @@ export default function Reservation() {
         if (!res.ok) throw new Error('Failed to load availability')
         const data = await res.json()
         const availableSlots = data.slots ?? []
+        const isDemo = data.demo === true
         availabilityCacheRef.current.set(dateKey, {
           slots: availableSlots,
+          demo: isDemo,
           fetchedAt: Date.now(),
         })
         setSlots(availableSlots)
+        setDemoMode(isDemo)
         setAvailabilityFailed(false)
       } catch (err) {
         if (err instanceof DOMException && err.name === 'AbortError') return
@@ -137,6 +143,7 @@ export default function Reservation() {
       const cached = availabilityCacheRef.current.get(format(date, 'yyyy-MM-dd'))
       if (cached && Date.now() - cached.fetchedAt < AVAILABILITY_CACHE_TTL_MS) {
         setSlots(cached.slots)
+        setDemoMode(cached.demo)
         setLoadingSlots(false)
       } else {
         setSlots([])
@@ -209,12 +216,14 @@ export default function Reservation() {
         }
         throw new Error()
       }
+      const result = await res.json()
       setConfirmed({
         date: selectedDate,
         slotLabel: `${slot.start_time.substring(0, 5)} – ${slot.end_time.substring(0, 5)}`,
         party_size: parseInt(form.party_size, 10),
         email: form.email,
         name: form.name,
+        demo: result.demo === true,
       })
       availabilityCacheRef.current.delete(format(selectedDate, 'yyyy-MM-dd'))
     } catch {
@@ -267,7 +276,7 @@ export default function Reservation() {
         <div className="booking-heading">
           <div>
             <p className="booking-kicker">Jilebi · Nürtingen</p>
-            <h3>{confirmed ? t('card_received') : t('card_title')}</h3>
+            <h3>{confirmed && !confirmed.demo ? t('card_received') : t('card_title')}</h3>
           </div>
           <span className="booking-monogram" aria-hidden="true">J.</span>
         </div>
@@ -284,10 +293,10 @@ export default function Reservation() {
               tabIndex={-1}
               className="font-serif text-3xl text-charcoal mb-3 focus:outline-none"
             >
-              {t('success_title')}
+              {t(confirmed.demo ? 'demo_success_title' : 'success_title')}
             </h3>
             <p className="text-charcoal/80 text-base leading-relaxed mb-8">
-              {t('success_body')}
+              {t(confirmed.demo ? 'demo_success_body' : 'success_body')}
             </p>
 
             <dl className="booking-confirmation">
@@ -309,7 +318,7 @@ export default function Reservation() {
                 {t('form.email_label')}
               </dt>
               <dd className="text-charcoal/80">
-                {t('success_email', { email: confirmed.email })}
+                {confirmed.demo ? confirmed.email : t('success_email', { email: confirmed.email })}
               </dd>
             </dl>
 
@@ -327,6 +336,7 @@ export default function Reservation() {
             className="booking-form"
             noValidate
           >
+            {demoMode && <p className="booking-demo-notice">{t('demo_notice')}</p>}
             <ol
               aria-label={t('step_progress')}
               className="booking-progress"

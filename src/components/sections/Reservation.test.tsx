@@ -317,4 +317,35 @@ describe('Reservation', () => {
     expect(await screen.findByText('no_slots')).toBeInTheDocument()
     expect(global.fetch).toHaveBeenCalledTimes(3)
   })
+
+  it('says clearly that a demo booking is not stored or emailed', async () => {
+    const slot = {
+      id: 'demo-slot',
+      start_time: '18:00:00',
+      end_time: '20:00:00',
+      max_capacity: 20,
+      booked: 0,
+      available: true,
+    }
+    global.fetch = jest.fn(async (url: string) => ({
+      ok: true,
+      json: async () => (url === '/api/reservations' ? { demo: true } : { demo: true, slots: [slot] }),
+    })) as unknown as jest.Mock
+
+    render(<Reservation />)
+
+    expect(await screen.findByText('demo_notice')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /18:00/ }))
+    fireEvent.click(screen.getByRole('button', { name: /continue/ }))
+    expect(screen.getByText('demo_notice')).toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText('form.name_label'), { target: { value: 'Test Guest' } })
+    fireEvent.change(screen.getByLabelText('form.email_label'), { target: { value: 'guest@example.com' } })
+    fireEvent.change(screen.getByLabelText('form.phone_label'), { target: { value: '123' } })
+    fireEvent.click(screen.getByRole('button', { name: /form.submit/ }))
+
+    expect(await screen.findByText('demo_success_title')).toBeInTheDocument()
+    expect(screen.getByText('demo_success_body')).toBeInTheDocument()
+    expect(screen.queryByText('success_body')).not.toBeInTheDocument()
+    expect(screen.queryByText('success_email')).not.toBeInTheDocument()
+  })
 })
